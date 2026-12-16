@@ -32,6 +32,14 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Auto-increment Android versionCode and versionName
+        run: |
+          BUILD_NUM=${{ github.run_number }}
+          GRADLE_FILE="android/app/build.gradle"
+          sed -i "s/versionCode [0-9]*/versionCode $BUILD_NUM/" "$GRADLE_FILE"
+          sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.$BUILD_NUM\"/" "$GRADLE_FILE"
+          echo "Otomatik Sürüm Ayarlandı: versionCode=$BUILD_NUM, versionName=1.0.$BUILD_NUM"
+
       - name: Copy app icons to Android mipmap resources
         run: |
           for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
@@ -67,21 +75,19 @@ jobs:
               -storepass "$KEYSTORE_PASSWORD" \
               -keypass "$KEY_PASSWORD" \
               "$AAB_PATH" "$KEY_ALIAS"
-            cp "$AAB_PATH" android/app/build/outputs/bundle/release/train-escape-signed.aab
+            cp "$AAB_PATH" "android/app/build/outputs/bundle/release/train-escape-v1.0.${{ github.run_number }}-signed.aab"
           else
-            echo "Secrets tanimli degil, imzasiz AAB olusturuldu."
-            cp "$AAB_PATH" android/app/build/outputs/bundle/release/train-escape-unsigned.aab
+            cp "$AAB_PATH" "android/app/build/outputs/bundle/release/train-escape-v1.0.${{ github.run_number }}-unsigned.aab"
           fi
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Train-Escape-Debug-APK
+          name: Train-Escape-v1.0.${{ github.run_number }}-Debug-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload Play Store AAB Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Train-Escape-PlayStore-AAB
-          path: android/app/build/outputs/bundle/release/*.aab
-
+          name: Train-Escape-v1.0.${{ github.run_number }}-PlayStore-AAB
+          path: android/app/build/outputs/bundle/release/train-escape-*.aab
