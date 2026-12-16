@@ -1,0 +1,10 @@
+{
+  "appId": "com.darkwallgames.trainescape",
+  "appName": "Train Escape",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#2c2219"
+  }
+}
