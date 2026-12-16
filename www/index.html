@@ -24,6 +24,123 @@
       color: #2c2219;
       touch-action: none;
     }
+
+    /* MARATON APP DEVELOPMENT & TRAIN ESCAPE INTRO SPLASH */
+    #intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #050505;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      cursor: pointer;
+    }
+    #intro-splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    #stage-dev {
+      animation: devStageAnim 2.4s ease forwards;
+    }
+    #stage-dev img {
+      width: min(260px, 65vw);
+      height: auto;
+      border-radius: 20px;
+      filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.35));
+    }
+    @keyframes devStageAnim {
+      0% { opacity: 0; transform: scale(0.92); }
+      20% { opacity: 1; transform: scale(1); }
+      80% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0; transform: scale(1.06); }
+    }
+    #stage-game {
+      opacity: 0;
+      background: radial-gradient(circle at center, #2c2219 0%, #120d09 100%);
+      animation: gameStageAnim 2.6s ease 2.1s forwards;
+    }
+    @keyframes gameStageAnim {
+      0% { opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .train-track-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 110px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .train-track {
+      position: absolute;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        #8c6239 0px,
+        #8c6239 14px,
+        transparent 14px,
+        transparent 24px
+      );
+      border-top: 2px solid #d4af37;
+    }
+    .locomotive-svg {
+      position: absolute;
+      bottom: 20px;
+      left: -140px;
+      width: 130px;
+      height: 68px;
+      animation: trainMove 2.3s cubic-bezier(0.25, 0.8, 0.25, 1) 2.2s forwards;
+    }
+    @keyframes trainMove {
+      0% { left: -140px; }
+      45% { left: calc(50% - 65px); }
+      65% { left: calc(50% - 65px); }
+      100% { left: 110%; }
+    }
+    .splash-game-title {
+      font-size: clamp(26px, 6vw, 38px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: #f4d06f;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+      margin: 0;
+    }
+    .splash-game-sub {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: #c8b28e;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+    .splash-skip {
+      position: absolute;
+      bottom: 22px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.45);
+      text-transform: uppercase;
+    }
+
     #app {
       position: relative;
       width: 100%;
@@ -393,6 +510,38 @@
   </style>
 </head>
 <body>
+
+<!-- AÇILIŞ ANİMASYONU VE MARATON APP DEVELOPMENT LOGOSU -->
+<div id="intro-splash" onclick="closeIntroSplash()">
+  <div class="splash-stage" id="stage-dev">
+    <img src="icons/maraton-logo.png" alt="Maraton App Development" />
+  </div>
+
+  <div class="splash-stage" id="stage-game">
+    <div class="train-track-wrap">
+      <svg class="locomotive-svg" viewBox="0 0 140 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="96" cy="14" r="6" fill="#e6dcc8" opacity="0.75"/>
+        <circle cx="82" cy="9" r="8" fill="#e6dcc8" opacity="0.5"/>
+        <circle cx="65" cy="7" r="10" fill="#e6dcc8" opacity="0.25"/>
+        <rect x="14" y="22" width="38" height="32" rx="4" fill="#8b261d" stroke="#d4af37" stroke-width="2"/>
+        <rect x="20" y="28" width="16" height="12" rx="2" fill="#f4d06f"/>
+        <rect x="52" y="30" width="56" height="24" rx="4" fill="#3a2c22" stroke="#d4af37" stroke-width="2"/>
+        <rect x="92" y="18" width="10" height="12" fill="#d4af37"/>
+        <polygon points="108,42 124,54 108,54" fill="#d4af37"/>
+        <circle cx="30" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
+        <circle cx="66" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
+        <circle cx="94" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
+        <line x1="30" y1="58" x2="94" y2="58" stroke="#f4d06f" stroke-width="2.5"/>
+      </svg>
+      <div class="train-track"></div>
+    </div>
+    <h1 class="splash-game-title">TRAIN ESCAPE</h1>
+    <div class="splash-game-sub" id="splash-sub">Rayları Aç • Treni Kurtar</div>
+  </div>
+
+  <div class="splash-skip" id="splash-skip">Geçmek için dokun</div>
+</div>
+
 <div id="app">
   <div class="paper-grain"></div>
 
@@ -519,6 +668,17 @@
 </div>
 
 <script>
+  function closeIntroSplash() {
+    const splash = document.getElementById('intro-splash');
+    if (splash && !splash.classList.contains('hidden')) {
+      splash.classList.add('hidden');
+      setTimeout(() => splash.remove(), 650);
+    }
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(closeIntroSplash, 4700);
+  });
+
 (() => {
   const SAVE_KEY = 'train_escape_save_v1';
   const LEGACY_KEYS = ['tren_kacisi_save_v1', 'tren_kacisi_persistent_save_v1', 'train_escape_save', 'trenKacisiState', 'trainEscapeLevel'];
@@ -573,6 +733,8 @@
     tr: {
       title: 'TRAIN ESCAPE',
       subtitle: 'Makasları Çöz, İstasyonu Boşalt',
+      splashSub: 'Rayları Aç • Treni Kurtar',
+      splashSkip: 'Geçmek için dokun',
       play: 'OYNA',
       levelWord: 'Seviye',
       stationWord: 'İstasyon',
@@ -599,6 +761,8 @@
     en: {
       title: 'TRAIN ESCAPE',
       subtitle: 'Clear the Switches, Empty the Yard',
+      splashSub: 'Open the Tracks • Free the Train',
+      splashSkip: 'Tap to skip',
       play: 'PLAY',
       levelWord: 'Level',
       stationWord: 'Station',
@@ -630,6 +794,11 @@
 
   function applyLanguage() {
     document.documentElement.lang = state.lang;
+    const spSub = document.getElementById('splash-sub');
+    const spSkip = document.getElementById('splash-skip');
+    if (spSub) spSub.textContent = t('splashSub');
+    if (spSkip) spSkip.textContent = t('splashSkip');
+
     document.getElementById('menu-title').textContent = t('title');
     document.getElementById('menu-subtitle').textContent = t('subtitle');
     document.getElementById('play-btn-text').textContent = t('play');
