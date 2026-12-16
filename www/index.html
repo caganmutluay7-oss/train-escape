@@ -1,1814 +1,3000 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#2c2219" />
-  <title>Train Escape</title>
-  <link rel="manifest" href="manifest.json" />
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-      margin: 0;
-      padding: 0;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #e9dcc4;
-      font-family: 'Georgia', 'Times New Roman', serif;
-      color: #2c2219;
-      touch-action: none;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Train Escape</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    /* MARATON APP DEVELOPMENT & TRAIN ESCAPE INTRO SPLASH */
-    #intro-splash {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: #050505;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-      cursor: pointer;
-    }
-    #intro-splash.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .splash-stage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-    }
-    #stage-dev {
-      animation: devStageAnim 2.4s ease forwards;
-    }
-    #stage-dev img {
-      width: min(260px, 65vw);
-      height: auto;
-      border-radius: 20px;
-      filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.35));
-    }
-    @keyframes devStageAnim {
-      0% { opacity: 0; transform: scale(0.92); }
-      20% { opacity: 1; transform: scale(1); }
-      80% { opacity: 1; transform: scale(1.02); }
-      100% { opacity: 0; transform: scale(1.06); }
-    }
-    #stage-game {
-      opacity: 0;
-      background: radial-gradient(circle at center, #2c2219 0%, #120d09 100%);
-      animation: gameStageAnim 2.6s ease 2.1s forwards;
-    }
-    @keyframes gameStageAnim {
-      0% { opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { opacity: 0; }
-    }
-    .train-track-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      height: 110px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .train-track {
-      position: absolute;
-      bottom: 14px;
-      left: 0;
-      right: 0;
-      height: 6px;
-      background: repeating-linear-gradient(
-        90deg,
-        #8c6239 0px,
-        #8c6239 14px,
-        transparent 14px,
-        transparent 24px
-      );
-      border-top: 2px solid #d4af37;
-    }
-    .locomotive-svg {
-      position: absolute;
-      bottom: 20px;
-      left: -140px;
-      width: 130px;
-      height: 68px;
-      animation: trainMove 2.3s cubic-bezier(0.25, 0.8, 0.25, 1) 2.2s forwards;
-    }
-    @keyframes trainMove {
-      0% { left: -140px; }
-      45% { left: calc(50% - 65px); }
-      65% { left: calc(50% - 65px); }
-      100% { left: 110%; }
-    }
-    .splash-game-title {
-      font-size: clamp(26px, 6vw, 38px);
-      font-weight: 900;
-      letter-spacing: 4px;
-      color: #f4d06f;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
-      margin: 0;
-    }
-    .splash-game-sub {
-      font-size: 12px;
-      letter-spacing: 3px;
-      color: #c8b28e;
-      margin-top: 6px;
-      text-transform: uppercase;
-    }
-    .splash-skip {
-      position: absolute;
-      bottom: 22px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      color: rgba(255, 255, 255, 0.45);
-      text-transform: uppercase;
-    }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #f7efe0;
+            background-image:
+                radial-gradient(circle at 50% 42%, rgba(255, 252, 245, 0.88) 0%, rgba(233, 220, 196, 0.58) 72%, rgba(186, 162, 122, 0.68) 100%),
+                repeating-linear-gradient(0deg, rgba(122, 98, 66, 0.035) 0px, rgba(122, 98, 66, 0.035) 1px, transparent 1px, transparent 4px),
+                repeating-linear-gradient(90deg, rgba(122, 98, 66, 0.025) 0px, rgba(122, 98, 66, 0.025) 1px, transparent 1px, transparent 6px);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #2c2219;
+        }
 
-    #app {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      background: radial-gradient(circle at 50% 42%, #f7efe0 0%, #eadbc0 65%, #dcc7a1 100%);
-    }
-    .paper-grain {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.22;
-      background-image:
-        repeating-linear-gradient(0deg, rgba(90,65,35,0.05) 0px, rgba(90,65,35,0.05) 1px, transparent 1px, transparent 4px),
-        repeating-linear-gradient(90deg, rgba(90,65,35,0.04) 0px, rgba(90,65,35,0.04) 1px, transparent 1px, transparent 5px);
-      z-index: 1;
-    }
-    .top-bar {
-      position: relative;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: max(12px, env(safe-area-inset-top)) 14px 8px;
-      gap: 8px;
-    }
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid #5c4631;
-      background: linear-gradient(180deg, #fbf4e6 0%, #e4d1b0 100%);
-      color: #2c2219;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 0 #4a3725, 0 5px 10px rgba(0,0,0,0.18);
-      cursor: pointer;
-      transition: transform 0.08s ease;
-    }
-    .icon-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #4a3725;
-    }
-    .station-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 2px solid #5c4631;
-      background: linear-gradient(180deg, #fcf6ea 0%, #e6d4b5 100%);
-      box-shadow: 0 3px 0 #4a3725;
-      font-weight: bold;
-      font-size: 16px;
-      letter-spacing: 0.4px;
-    }
-    .hc-badge {
-      background: linear-gradient(180deg, #9e1c1c 0%, #680e0e 100%);
-      color: #ffd97d;
-      border: 1.5px solid #e0a93a;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.8px;
-      font-weight: 800;
-      display: none;
-    }
-    .hc-badge.active {
-      display: inline-block;
-    }
-    .hearts-box {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      border: 2px solid #5c4631;
-      background: linear-gradient(180deg, #fcf6ea 0%, #e6d4b5 100%);
-      box-shadow: 0 3px 0 #4a3725;
-      font-size: 16px;
-    }
-    .heart {
-      transition: transform 0.2s, opacity 0.2s;
-    }
-    .heart.lost {
-      opacity: 0.25;
-      filter: grayscale(1);
-    }
-    #menu-screen {
-      position: absolute;
-      inset: 0;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: max(14px, env(safe-area-inset-top)) 18px max(26px, env(safe-area-inset-bottom));
-      background: radial-gradient(circle at 50% 38%, #f8f0e1 0%, #e8d6b6 68%, #d4bc94 100%);
-    }
-    #menu-screen.hidden {
-      display: none;
-    }
-    .menu-header {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand-tag {
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-      color: #6b533b;
-      text-transform: uppercase;
-      padding: 5px 12px;
-      border: 1.5px solid #8c6f4e;
-      border-radius: 999px;
-      background: rgba(255,250,240,0.65);
-    }
-    .title-block {
-      text-align: center;
-      margin-top: 4px;
-    }
-    .game-title {
-      font-size: clamp(30px, 7.5vw, 42px);
-      font-weight: 900;
-      color: #2b1f14;
-      text-shadow: 0 2px 0 rgba(255,255,255,0.7), 0 4px 10px rgba(65,42,20,0.22);
-      letter-spacing: 1.2px;
-    }
-    .game-subtitle {
-      font-size: 14px;
-      color: #6b5137;
-      margin-top: 4px;
-      font-style: italic;
-    }
-    #hero-canvas {
-      width: min(88vw, 360px);
-      height: min(34vh, 230px);
-      border-radius: 20px;
-      border: 2.5px solid #6b5137;
-      background: linear-gradient(180deg, #f3e6ce 0%, #e2cda8 100%);
-      box-shadow: inset 0 0 24px rgba(92,66,38,0.18), 0 10px 22px rgba(44,34,25,0.2);
-    }
-    .play-cta {
-      width: min(82vw, 300px);
-      padding: 14px 24px;
-      border-radius: 20px;
-      border: 3px solid #3f2b18;
-      background: linear-gradient(180deg, #c98a2c 0%, #9a6116 100%);
-      color: #fff9eb;
-      box-shadow: 0 6px 0 #3f2b18, 0 12px 22px rgba(0,0,0,0.25);
-      cursor: pointer;
-      text-align: center;
-      transition: transform 0.08s ease;
-    }
-    .play-cta:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #3f2b18;
-    }
-    .play-cta-main {
-      display: block;
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-shadow: 0 2px 3px rgba(0,0,0,0.4);
-    }
-    .play-cta-sub {
-      display: block;
-      font-size: 14px;
-      font-weight: bold;
-      color: #ffebb8;
-      margin-top: 2px;
-      letter-spacing: 0.6px;
-    }
-    .canvas-wrap {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      overflow: hidden;
-      z-index: 5;
-    }
-    #game-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .zoom-pill {
-      position: absolute;
-      right: 14px;
-      bottom: 10px;
-      z-index: 15;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1.5px solid #5c4631;
-      background: rgba(251, 244, 230, 0.92);
-      font-size: 12px;
-      font-weight: bold;
-      color: #3d2e20;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
-      cursor: pointer;
-    }
-    .toast-msg {
-      position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 25;
-      background: rgba(44, 34, 25, 0.92);
-      color: #fdf4e3;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: bold;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      white-space: nowrap;
-      border: 1px solid #c99649;
-    }
-    .toast-msg.show {
-      opacity: 1;
-    }
-    .bottom-bar {
-      position: relative;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 22px;
-      padding: 10px 16px max(16px, env(safe-area-inset-bottom));
-    }
-    .action-btn {
-      position: relative;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 2.5px solid #5c4631;
-      background: linear-gradient(180deg, #fcf5e8 0%, #e1cda9 100%);
-      color: #2c2219;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 0 #4a3725, 0 6px 12px rgba(0,0,0,0.2);
-      cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.2s;
-    }
-    .action-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #4a3725;
-    }
-    .action-btn.disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
-    .hint-badge {
-      position: absolute;
-      right: -4px;
-      bottom: -4px;
-      background: #2c2219;
-      color: #ffd97d;
-      border: 1.5px solid #d49b38;
-      border-radius: 999px;
-      padding: 1px 6px;
-      font-size: 11px;
-      font-weight: 900;
-      font-family: sans-serif;
-    }
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(28, 20, 14, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .modal-backdrop.open {
-      display: flex;
-    }
-    .modal-card {
-      width: min(92vw, 350px);
-      border-radius: 22px;
-      border: 3px solid #5c4631;
-      background: linear-gradient(180deg, #fbf4e6 0%, #ead8b8 100%);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
-      padding: 22px 20px;
-      text-align: center;
-    }
-    .modal-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: #2c2219;
-      margin-bottom: 8px;
-    }
-    .modal-desc {
-      font-size: 14px;
-      color: #5c4631;
-      margin-bottom: 18px;
-      line-height: 1.45;
-    }
-    .setting-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      margin-bottom: 10px;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.55);
-      border: 1.5px solid #bfa47e;
-      font-weight: bold;
-      font-size: 15px;
-    }
-    .toggle-btn {
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 2px solid #4a3725;
-      background: #3d7a47;
-      color: #fff;
-      font-weight: bold;
-      font-size: 13px;
-      cursor: pointer;
-      min-width: 74px;
-    }
-    .toggle-btn.off {
-      background: #8c7b68;
-    }
-    .lang-group {
-      display: flex;
-      gap: 6px;
-    }
-    .lang-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 2px solid #5c4631;
-      background: #f5ead6;
-      color: #3d2e20;
-      font-weight: bold;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .lang-pill.active {
-      background: #9a6116;
-      color: #fff9eb;
-      border-color: #3f2b18;
-    }
-    .modal-btn {
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 14px;
-      border: 2.5px solid #3f2b18;
-      background: linear-gradient(180deg, #c98a2c 0%, #9a6116 100%);
-      color: #fff9eb;
-      font-size: 16px;
-      font-weight: bold;
-      box-shadow: 0 4px 0 #3f2b18;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-    .modal-btn.secondary {
-      background: linear-gradient(180deg, #f8efe0 0%, #dfd0b4 100%);
-      color: #2c2219;
-    }
-  </style>
+        .screen {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.98);
+        }
+
+        /* ================= ANA MENÜ EKRANI ================= */
+        #menu-screen {
+            padding: 16px 18px 28px;
+            z-index: 10;
+        }
+
+        .menu-top-bar {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .vintage-crest {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(233, 220, 196, 0.94);
+            border: 1px solid #c89b3c;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #4b3926;
+            box-shadow: 0 2px 8px rgba(48, 35, 19, 0.08);
+        }
+
+        .icon-circle-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.5px solid #b39a74;
+            background: linear-gradient(180deg, #fcf7ed 0%, #e5d6b9 100%);
+            box-shadow: 0 4px 10px rgba(54, 41, 25, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            color: #2c2219;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .icon-circle-btn:active {
+            transform: scale(0.91);
+        }
+
+        .menu-hero {
+            width: 100%;
+            max-width: 460px;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 6px 0;
+        }
+
+        .menu-main-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(27px, 7.2vw, 39px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #2c2219;
+            text-align: center;
+            margin: 0;
+            line-height: 1.1;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.82), 0 6px 14px rgba(46, 33, 18, 0.13);
+        }
+
+        .menu-subtitle {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #6c553b;
+            margin: 0 0 4px;
+            text-align: center;
+        }
+
+        .hero-canvas-card {
+            width: 100%;
+            max-width: 410px;
+            aspect-ratio: 16 / 10;
+            border-radius: 24px;
+            background: #e9dcc4;
+            border: 2px solid #c89b3c;
+            box-shadow:
+                0 16px 32px rgba(45, 33, 18, 0.16),
+                inset 0 0 28px rgba(132, 106, 70, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        #heroCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .menu-actions {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .play-btn {
+            width: 100%;
+            padding: 15px 24px;
+            border-radius: 20px;
+            border: 2px solid #243e31;
+            background: linear-gradient(180deg, #3e6853 0%, #264335 100%);
+            box-shadow:
+                0 10px 22px rgba(34, 59, 47, 0.32),
+                inset 0 1.5px 0 rgba(255, 245, 214, 0.35),
+                inset 0 -3px 0 rgba(17, 31, 24, 0.5);
+            color: #fcf7ea;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: transform 0.13s ease, box-shadow 0.13s ease, background 0.2s ease;
+        }
+
+        .play-btn.hardcore-play {
+            border-color: #c89b3c;
+            background: linear-gradient(180deg, #8b2222 0%, #521212 100%);
+            box-shadow:
+                0 10px 24px rgba(114, 24, 24, 0.38),
+                inset 0 1.5px 0 rgba(255, 224, 150, 0.45),
+                inset 0 -3px 0 rgba(38, 7, 7, 0.6);
+        }
+
+        .play-btn:active {
+            transform: translateY(2px) scale(0.97);
+            box-shadow: 0 5px 12px rgba(34, 59, 47, 0.28);
+        }
+
+        .play-btn-main {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2.5px;
+            line-height: 1.1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+        }
+
+        .play-btn-sub {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #f3d689;
+            background: rgba(18, 24, 20, 0.46);
+            padding: 3px 13px;
+            border-radius: 999px;
+            border: 1px solid rgba(200, 155, 60, 0.48);
+        }
+
+        .play-btn.hardcore-play .play-btn-sub {
+            color: #ffe28a;
+            background: rgba(34, 6, 6, 0.58);
+            border-color: #e0b24c;
+        }
+
+        /* ================= OYUN İÇİ EKRAN ================= */
+        #game-screen {
+            z-index: 5;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 480px;
+            padding: 10px 14px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+
+        .game-nav-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mini-nav-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid #b59d78;
+            background: linear-gradient(180deg, #fcf7ed 0%, #e5d7bd 100%);
+            box-shadow: 0 3px 8px rgba(54, 41, 25, 0.12);
+            font-size: 20px;
+            font-weight: 800;
+            color: #2c2219;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .mini-nav-btn:active {
+            transform: scale(0.9);
+        }
+
+        .game-title {
+            font-family: 'Cinzel', serif;
+            font-size: 16.5px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #2c2219;
+            text-transform: uppercase;
+            margin: 0;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+
+        .status-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(233, 220, 196, 0.94);
+            border: 1px solid #c6b292;
+            border-radius: 15px;
+            padding: 6px 11px;
+            box-shadow: 0 3px 10px rgba(58, 43, 25, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .status-row.hardcore-row {
+            border-color: #9e2a2b;
+            background: linear-gradient(90deg, rgba(233, 220, 196, 0.96) 0%, rgba(238, 212, 202, 0.96) 100%);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #e5d8be;
+            border: 1px solid #baa27e;
+            color: #2c2219;
+            padding: 4px 10px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+            min-width: 78px;
+            justify-content: center;
+        }
+
+        .badge.hardcore-badge {
+            background: linear-gradient(180deg, #8b1e1e 0%, #591111 100%);
+            border: 1.5px solid #c89b3c;
+            color: #ffe396;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            box-shadow: 0 2px 8px rgba(122, 22, 22, 0.35);
+            animation: hardcorePulse 2s infinite ease-in-out;
+        }
+
+        @keyframes hardcorePulse {
+            0%, 100% { box-shadow: 0 2px 8px rgba(122, 22, 22, 0.35); }
+            50% { box-shadow: 0 2px 14px rgba(200, 155, 60, 0.6); }
+        }
+
+        .level-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #2c2219;
+            letter-spacing: 0.25px;
+        }
+
+        .hearts-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .heart {
+            font-size: 19px;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, filter 0.3s ease;
+            filter: drop-shadow(0 2px 3px rgba(120, 22, 22, 0.24));
+        }
+
+        .heart.lost {
+            opacity: 0.22;
+            transform: scale(0.72);
+            filter: grayscale(100%);
+        }
+
+        #canvas-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+        }
+
+        #gameCanvas {
+            display: block;
+            border-radius: 22px;
+            background: #e9dcc4;
+            border: 2px solid #c2ad8c;
+            box-shadow:
+                0 12px 26px rgba(45, 33, 18, 0.14),
+                inset 0 0 28px rgba(136, 111, 76, 0.16);
+            touch-action: none;
+            cursor: grab;
+            transition: border-color 0.25s ease;
+        }
+
+        #gameCanvas.hardcore-board {
+            border-color: #9e2a2b;
+            box-shadow:
+                0 12px 28px rgba(102, 24, 24, 0.22),
+                inset 0 0 32px rgba(125, 42, 42, 0.15);
+        }
+
+        #gameCanvas:active {
+            cursor: grabbing;
+        }
+
+        #zoom-reset-btn {
+            position: absolute;
+            right: 22px;
+            bottom: 16px;
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            border: 1px solid #a58b67;
+            background: rgba(252, 247, 237, 0.96);
+            color: #2c2219;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(42, 30, 16, 0.18);
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        #zoom-reset-btn.visible {
+            display: inline-flex;
+        }
+
+        #safeguard-toast {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(44, 34, 25, 0.94);
+            color: #fcf6e8;
+            border: 1px solid #c89b3c;
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 6px 16px rgba(24, 18, 12, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 6;
+        }
+
+        #safeguard-toast.visible {
+            opacity: 1;
+        }
+
+        .footer {
+            width: 100%;
+            max-width: 480px;
+            padding: 6px 20px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            z-index: 2;
+        }
+
+        .ctrl-btn {
+            position: relative;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            border: 1.5px solid #b39b77;
+            background: linear-gradient(180deg, #fcf7ed 0%, #e4d6bc 100%);
+            box-shadow:
+                0 4px 10px rgba(54, 41, 25, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            font-size: 20px;
+            font-weight: 800;
+            color: #2c2219;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, opacity 0.2s ease;
+        }
+
+        .ctrl-btn:active {
+            transform: scale(0.91);
+            box-shadow: 0 2px 5px rgba(54, 41, 25, 0.18);
+        }
+
+        .ctrl-btn svg {
+            width: 23px;
+            height: 23px;
+            display: block;
+            pointer-events: none;
+        }
+
+        .ctrl-btn.active-toggle {
+            background: linear-gradient(180deg, #decfae 0%, #c8b28e 100%);
+            border-color: #886e4c;
+            box-shadow: inset 0 2px 5px rgba(54, 41, 25, 0.22);
+        }
+
+        .ctrl-btn.depleted {
+            opacity: 0.52;
+        }
+
+        .hint-counter-badge {
+            position: absolute;
+            right: -5px;
+            bottom: -4px;
+            min-width: 24px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #355c49 0%, #213c2f 100%);
+            border: 1.5px solid #f7efe0;
+            color: #fcf7ea;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 17px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(24, 18, 12, 0.28);
+            pointer-events: none;
+        }
+
+        .hint-counter-badge.empty {
+            background: linear-gradient(180deg, #7d3333 0%, #592020 100%);
+        }
+
+        /* ================= MODALLAR (SEVİYE SONU & AYARLAR) ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(31, 23, 15, 0.64);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 30;
+        }
+
+        .modal-overlay.visible {
+            display: flex;
+            animation: modalFadeIn 0.2s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 340px;
+            background: #f7efe0;
+            border: 2px solid #c89b3c;
+            border-radius: 22px;
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 20px 45px rgba(24, 18, 12, 0.36);
+        }
+
+        .modal-icon {
+            font-size: 38px;
+            margin-bottom: 6px;
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: #2c2219;
+            margin: 0 0 10px;
+        }
+
+        .modal-desc {
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: #574634;
+            margin: 0 0 18px;
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1.5px solid #294537;
+            background: linear-gradient(180deg, #3a614e 0%, #274436 100%);
+            color: #fcf8ef;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.35px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(39, 68, 54, 0.28);
+            transition: transform 0.12s ease;
+        }
+
+        .modal-btn.retry {
+            border-color: #6b2525;
+            background: linear-gradient(180deg, #983636 0%, #722525 100%);
+            box-shadow: 0 4px 12px rgba(114, 37, 37, 0.28);
+        }
+
+        .modal-btn:active {
+            transform: scale(0.96);
+        }
+
+        .settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin: 14px 0 20px;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #e9dcc4;
+            border: 1px solid #c6b08c;
+            border-radius: 14px;
+            padding: 10px 13px;
+        }
+
+        .setting-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c2219;
+        }
+
+        .lang-segmented {
+            display: inline-flex;
+            background: #d8c7a8;
+            border: 1px solid #a98e67;
+            border-radius: 999px;
+            padding: 2px;
+            gap: 2px;
+        }
+
+        .lang-option-btn {
+            border: none;
+            background: transparent;
+            color: #3d2e1e;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 5px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .lang-option-btn.active {
+            background: #2e5240;
+            color: #fcf7ea;
+            box-shadow: 0 1px 4px rgba(24, 18, 12, 0.25);
+        }
+
+        .switch-btn {
+            width: 54px;
+            height: 30px;
+            border-radius: 999px;
+            border: 1.5px solid #9e8663;
+            background: #cbbba0;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+            padding: 0;
+        }
+
+        .switch-btn::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #fcf8ef;
+            box-shadow: 0 2px 5px rgba(34, 24, 14, 0.28);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .switch-btn.on {
+            background: #355c49;
+            border-color: #213c2f;
+        }
+
+        .switch-btn.on::after {
+            transform: translateX(24px);
+        }
+    
+        /* ================= MARATON APP DEVELOPMENT & TRAIN ESCAPE AÇILIŞ EKRANI ================= */
+        #intro-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #050505;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+            cursor: pointer;
+        }
+        #intro-splash.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .splash-stage {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+        }
+        #stage-dev {
+            animation: devStageAnim 2.4s ease forwards;
+        }
+        #stage-dev img {
+            width: min(260px, 65vw);
+            height: auto;
+            border-radius: 20px;
+            filter: drop-shadow(0 0 24px rgba(212, 175, 55, 0.35));
+        }
+        @keyframes devStageAnim {
+            0% { opacity: 0; transform: scale(0.92); }
+            20% { opacity: 1; transform: scale(1); }
+            80% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0; transform: scale(1.06); }
+        }
+        #stage-game {
+            opacity: 0;
+            background: radial-gradient(circle at center, #2c2219 0%, #120d09 100%);
+            animation: gameStageAnim 2.6s ease 2.1s forwards;
+        }
+        @keyframes gameStageAnim {
+            0% { opacity: 0; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        .train-track-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 110px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+        .train-track {
+            position: absolute;
+            bottom: 14px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                #8c6239 0px,
+                #8c6239 14px,
+                transparent 14px,
+                transparent 24px
+            );
+            border-top: 2px solid #d4af37;
+        }
+        .locomotive-svg {
+            position: absolute;
+            bottom: 20px;
+            left: -140px;
+            width: 130px;
+            height: 68px;
+            animation: trainMove 2.3s cubic-bezier(0.25, 0.8, 0.25, 1) 2.2s forwards;
+        }
+        @keyframes trainMove {
+            0% { left: -140px; }
+            45% { left: calc(50% - 65px); }
+            65% { left: calc(50% - 65px); }
+            100% { left: 110%; }
+        }
+        .splash-game-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(26px, 6vw, 38px);
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #f4d06f;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+            margin: 0;
+        }
+        .splash-game-sub {
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: #c8b28e;
+            margin-top: 6px;
+            text-transform: uppercase;
+        }
+        .splash-skip {
+            position: absolute;
+            bottom: 22px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.45);
+            text-transform: uppercase;
+        }
+
+    </style>
 </head>
 <body>
 
-<!-- AÇILIŞ ANİMASYONU VE MARATON APP DEVELOPMENT LOGOSU -->
-<div id="intro-splash" onclick="closeIntroSplash()">
-  <div class="splash-stage" id="stage-dev">
-    <img src="icons/maraton-logo.png" alt="Maraton App Development" />
-  </div>
-
-  <div class="splash-stage" id="stage-game">
-    <div class="train-track-wrap">
-      <svg class="locomotive-svg" viewBox="0 0 140 72" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="96" cy="14" r="6" fill="#e6dcc8" opacity="0.75"/>
-        <circle cx="82" cy="9" r="8" fill="#e6dcc8" opacity="0.5"/>
-        <circle cx="65" cy="7" r="10" fill="#e6dcc8" opacity="0.25"/>
-        <rect x="14" y="22" width="38" height="32" rx="4" fill="#8b261d" stroke="#d4af37" stroke-width="2"/>
-        <rect x="20" y="28" width="16" height="12" rx="2" fill="#f4d06f"/>
-        <rect x="52" y="30" width="56" height="24" rx="4" fill="#3a2c22" stroke="#d4af37" stroke-width="2"/>
-        <rect x="92" y="18" width="10" height="12" fill="#d4af37"/>
-        <polygon points="108,42 124,54 108,54" fill="#d4af37"/>
-        <circle cx="30" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
-        <circle cx="66" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
-        <circle cx="94" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
-        <line x1="30" y1="58" x2="94" y2="58" stroke="#f4d06f" stroke-width="2.5"/>
-      </svg>
-      <div class="train-track"></div>
-    </div>
-    <h1 class="splash-game-title">TRAIN ESCAPE</h1>
-    <div class="splash-game-sub" id="splash-sub">Rayları Aç • Treni Kurtar</div>
-  </div>
-
-  <div class="splash-skip" id="splash-skip">Geçmek için dokun</div>
-</div>
-
-<div id="app">
-  <div class="paper-grain"></div>
-
-  <!-- MAIN MENU -->
-  <div id="menu-screen">
-    <div class="menu-header">
-      <span class="brand-tag" id="brand-tag">MARATON APP</span>
-      <button class="icon-btn" id="menu-settings-btn" aria-label="Settings">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </button>
-    </div>
-
-    <div class="title-block">
-      <div class="game-title" id="menu-title">TRAIN ESCAPE</div>
-      <div class="game-subtitle" id="menu-subtitle">Makasları Çöz, İstasyonu Boşalt</div>
-    </div>
-
-    <canvas id="hero-canvas" width="720" height="460"></canvas>
-
-    <button class="play-cta" id="play-btn">
-      <span class="play-cta-main" id="play-btn-text">OYNA</span>
-      <span class="play-cta-sub" id="play-btn-level">Seviye 1</span>
-    </button>
-  </div>
-
-  <!-- GAME TOP BAR -->
-  <div class="top-bar">
-    <button class="icon-btn" id="back-menu-btn" aria-label="Menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
-
-    <div class="station-pill">
-      <span id="station-label">İstasyon 1</span>
-      <span class="hc-badge" id="hc-badge">HARDCORE</span>
-    </div>
-
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="hearts-box" id="hearts-box">
-        <span class="heart" id="h1">❤️</span>
-        <span class="heart" id="h2">❤️</span>
-        <span class="heart" id="h3">❤️</span>
-      </div>
-      <button class="icon-btn" id="game-settings-btn" aria-label="Settings">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- GAME PLAYFIELD -->
-  <div class="canvas-wrap" id="canvas-wrap">
-    <div class="toast-msg" id="toast-msg"></div>
-    <canvas id="game-canvas"></canvas>
-    <button class="zoom-pill" id="zoom-reset-btn">1.0x</button>
-  </div>
-
-  <!-- BOTTOM CONTROLS -->
-  <div class="bottom-bar">
-    <button class="action-btn" id="restart-btn" aria-label="Restart">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-        <path d="M3 3v5h5"></path>
-      </svg>
-    </button>
-
-    <button class="action-btn" id="hint-btn" aria-label="Hint">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18h6"></path>
-        <path d="M10 22h4"></path>
-        <path d="M12 2a7 7 0 0 0-4 12.75c.6.54 1 1.3 1 2.1V17h6v-.15c0-.8.4-1.56 1-2.1A7 7 0 0 0 12 2z"></path>
-      </svg>
-      <span class="hint-badge" id="hint-badge">×3</span>
-    </button>
-
-    <button class="action-btn" id="grid-btn" aria-label="Grid">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="4" y1="9" x2="20" y2="9"></line>
-        <line x1="4" y1="15" x2="20" y2="15"></line>
-        <line x1="10" y1="3" x2="8" y2="21"></line>
-        <line x1="16" y1="3" x2="14" y2="21"></line>
-      </svg>
-    </button>
-  </div>
-
-  <!-- SETTINGS MODAL -->
-  <div class="modal-backdrop" id="settings-modal">
-    <div class="modal-card">
-      <div class="modal-title" id="settings-title">Ayarlar</div>
-      <div class="setting-row">
-        <span id="lbl-sound">Ses Efektleri</span>
-        <button class="toggle-btn" id="toggle-sound">AÇIK</button>
-      </div>
-      <div class="setting-row">
-        <span id="lbl-haptic">Titreşim</span>
-        <button class="toggle-btn" id="toggle-haptic">AÇIK</button>
-      </div>
-      <div class="setting-row">
-        <span id="lbl-lang">Dil / Language</span>
-        <div class="lang-group">
-          <button class="lang-pill active" id="lang-tr">TR</button>
-          <button class="lang-pill" id="lang-en">EN</button>
+    <!-- ================= AÇILIŞ ANİMASYONU (MARATON APP DEVELOPMENT) ================= -->
+    <div id="intro-splash" onclick="closeIntroSplash()">
+        <div class="splash-stage" id="stage-dev">
+            <img src="icons/maraton-logo.png" alt="Maraton App Development" />
         </div>
-      </div>
-      <button class="modal-btn" id="close-settings-btn">Tamam</button>
-    </div>
-  </div>
 
-  <!-- LEVEL CLEAR / FAIL MODAL -->
-  <div class="modal-backdrop" id="result-modal">
-    <div class="modal-card">
-      <div class="modal-title" id="result-title">İstasyon Temizlendi!</div>
-      <div class="modal-desc" id="result-desc">Tüm trenler güvenle sefere çıktı.</div>
-      <button class="modal-btn" id="result-primary-btn">Sonraki Seviye</button>
-      <button class="modal-btn secondary" id="result-menu-btn">Ana Menü</button>
+        <div class="splash-stage" id="stage-game">
+            <div class="train-track-wrap">
+                <svg class="locomotive-svg" viewBox="0 0 140 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="96" cy="14" r="6" fill="#e6dcc8" opacity="0.75"/>
+                    <circle cx="82" cy="9" r="8" fill="#e6dcc8" opacity="0.5"/>
+                    <circle cx="65" cy="7" r="10" fill="#e6dcc8" opacity="0.25"/>
+                    <rect x="14" y="22" width="38" height="32" rx="4" fill="#8b261d" stroke="#d4af37" stroke-width="2"/>
+                    <rect x="20" y="28" width="16" height="12" rx="2" fill="#f4d06f"/>
+                    <rect x="52" y="30" width="56" height="24" rx="4" fill="#3a2c22" stroke="#d4af37" stroke-width="2"/>
+                    <rect x="92" y="18" width="10" height="12" fill="#d4af37"/>
+                    <polygon points="108,42 124,54 108,54" fill="#d4af37"/>
+                    <circle cx="30" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
+                    <circle cx="66" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
+                    <circle cx="94" cy="58" r="9" fill="#1c1612" stroke="#d4af37" stroke-width="3"/>
+                    <line x1="30" y1="58" x2="94" y2="58" stroke="#f4d06f" stroke-width="2.5"/>
+                </svg>
+                <div class="train-track"></div>
+            </div>
+            <h1 class="splash-game-title">TRAIN ESCAPE</h1>
+            <div class="splash-game-sub" id="splash-sub">Rayları Aç • Treni Kurtar</div>
+        </div>
+
+        <div class="splash-skip" id="splash-skip">Geçmek için dokun</div>
     </div>
-  </div>
-</div>
+
+
+    <!-- ================= ANA MENÜ EKRANI ================= -->
+    <section class="screen" id="menu-screen">
+        <div class="menu-top-bar">
+            <div class="vintage-crest" id="menu-crest">🚂 Demiryolu Bulmacası</div>
+            <button class="icon-circle-btn" id="btn-menu-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+        </div>
+
+        <div class="menu-hero">
+            <h1 class="menu-main-title" id="menu-title">TRAIN ESCAPE</h1>
+            <p class="menu-subtitle" id="menu-subtitle">İstasyon Hatlarını Çöz</p>
+
+            <div class="hero-canvas-card">
+                <canvas id="heroCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="menu-actions">
+            <button class="play-btn" id="btn-play" type="button">
+                <span class="play-btn-main" id="play-btn-text">OYNA</span>
+                <span class="play-btn-sub" id="play-level-label">Seviye 1</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= OYUN İÇİ EKRAN ================= -->
+    <section class="screen hidden" id="game-screen">
+        <header class="header">
+            <div class="game-nav-bar">
+                <button class="mini-nav-btn" id="btn-back-menu" type="button" title="Ana Menü" aria-label="Ana Menü">‹</button>
+                <h2 class="game-title" id="game-header-title">TRAIN ESCAPE</h2>
+                <button class="mini-nav-btn" id="btn-game-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="status-row" id="status-row">
+                <div class="badge" id="train-count">🚂 0</div>
+                <div class="level-title" id="level-title">1. Seviye</div>
+                <div class="badge" id="difficulty-badge">Kolay</div>
+            </div>
+            <div class="hearts-bar" id="hearts-bar" aria-label="Kalan Canlar">
+                <span class="heart">❤️</span>
+                <span class="heart">❤️</span>
+                <span class="heart">❤️</span>
+            </div>
+        </header>
+
+        <main id="canvas-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <div id="safeguard-toast" role="status">Hat açıldı: Makaslar yeniden düzenlendi</div>
+            <button id="zoom-reset-btn" type="button" title="Yakınlaştırmayı Sıfırla">🔍 1.0x</button>
+        </main>
+
+        <footer class="footer">
+            <button class="ctrl-btn" id="btn-restart" type="button" title="Seviyeyi Yeniden Başlat" aria-label="Yeniden Başlat">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                </svg>
+            </button>
+            <button class="ctrl-btn" id="btn-hint" type="button" title="Çıkabilecek Treni Göster" aria-label="İpucu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18h6" />
+                    <path d="M10 21h4" />
+                    <path d="M12 3a6 6 0 0 0-3.8 10.6c.7.6 1.2 1.4 1.3 2.4h5c.1-1 .6-1.8 1.3-2.4A6 6 0 0 0 12 3z" fill="#e9c46a" fill-opacity="0.48" />
+                </svg>
+                <span class="hint-counter-badge" id="hint-count-badge">×3</span>
+            </button>
+            <button class="ctrl-btn" id="btn-grid" type="button" title="Izgara Çizgilerini Aç/Kapat" aria-label="Izgara">#</button>
+        </footer>
+    </section>
+
+    <!-- ================= AYARLAR MODALI ================= -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-card">
+            <div class="modal-icon">⚙️</div>
+            <h2 class="modal-title" id="settings-title">Ayarlar</h2>
+            <div class="settings-list">
+                <div class="setting-row">
+                    <span class="setting-label" id="label-lang">🌐 Dil / Language</span>
+                    <div class="lang-segmented" role="group" aria-label="Dil Seçimi">
+                        <button class="lang-option-btn active" id="lang-tr" type="button">TR</button>
+                        <button class="lang-option-btn" id="lang-en" type="button">EN</button>
+                    </div>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label" id="label-sound">🔊 Ses Efektleri</span>
+                    <button class="switch-btn on" id="toggle-sound" type="button" role="switch" aria-checked="true"></button>
+                </div>
+                <div class="setting-row">
+                    <span class="setting-label" id="label-haptic">📳 Titreşim</span>
+                    <button class="switch-btn on" id="toggle-haptic" type="button" role="switch" aria-checked="true"></button>
+                </div>
+            </div>
+            <button class="modal-btn" id="btn-close-settings" type="button">Tamam</button>
+        </div>
+    </div>
+
+    <!-- ================= SEVİYE SONU / CAN BİTTİ MODALI ================= -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-icon" id="modal-icon">🚂</div>
+            <h2 class="modal-title" id="modal-title">Seviye Tamamlandı!</h2>
+            <p class="modal-desc" id="modal-desc">Tüm trenler güvenli şekilde raydan çıktı.</p>
+            <button class="modal-btn" id="modal-action-btn" type="button">Sonraki Seviye</button>
+        </div>
+    </div>
 
 <script>
-  function closeIntroSplash() {
-    const splash = document.getElementById('intro-splash');
-    if (splash && !splash.classList.contains('hidden')) {
-      splash.classList.add('hidden');
-      setTimeout(() => splash.remove(), 650);
+
+    function closeIntroSplash() {
+        const splash = document.getElementById('intro-splash');
+        if (splash && !splash.classList.contains('hidden')) {
+            splash.classList.add('hidden');
+            setTimeout(() => splash.remove(), 650);
+        }
     }
-  }
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(closeIntroSplash, 4700);
-  });
+    window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(closeIntroSplash, 4700);
+    });
 
 (() => {
-  const SAVE_KEY = 'train_escape_save_v1';
-  const LEGACY_KEYS = ['tren_kacisi_save_v1', 'tren_kacisi_persistent_save_v1', 'train_escape_save', 'trenKacisiState', 'trainEscapeLevel'];
+    /**
+     * Sürüm korumalı kayıt anahtarı (train_escape_save_v1):
+     * Google Play üzerinden gelecek güncellemelerde oyuncuların seviyesi,
+     * kalan global ×3 ipucu hakkı ve ses/titreşim/dil ayarları korunur.
+     */
+    const GAME_BRAND_TITLE = 'Train Escape';
+    const SAVE_KEY = 'train_escape_save_v1';
+    const LEGACY_SAVE_KEYS = ['tren_kacisi_persistent_save_v1'];
+    const LEGACY_LEVEL_KEYS = ['tren_kacisi_progress_level_v6', 'tren_kacisi_progress_level_v5', 'tren_kacisi_progress_level'];
+    const LEGACY_SETTINGS_KEYS = ['tren_kacisi_settings_v2', 'tren_kacisi_settings'];
+    const LEGACY_HINTS_KEY = 'tren_kacisi_global_hints_v1';
 
-  const defaultState = {
-    schemaVersion: 1,
-    level: 1,
-    hints: 3,
-    sound: true,
-    haptic: true,
-    grid: true,
-    lang: (navigator.language || 'tr').toLowerCase().startsWith('en') ? 'en' : 'tr'
-  };
-
-  function loadProgress() {
-    let loaded = null;
-    try {
-      const raw = localStorage.getItem(SAVE_KEY);
-      if (raw) loaded = JSON.parse(raw);
-      if (!loaded) {
-        for (const k of LEGACY_KEYS) {
-          const old = localStorage.getItem(k);
-          if (old) {
-            const parsed = JSON.parse(old);
-            if (typeof parsed === 'number') loaded = { level: parsed };
-            else if (parsed && typeof parsed === 'object') loaded = parsed;
-            break;
-          }
+    const I18N = {
+        tr: {
+            docTitle: GAME_BRAND_TITLE,
+            crest: '🚂 Demiryolu Bulmacası',
+            menuTitle: 'TRAIN ESCAPE',
+            menuSubtitle: 'İstasyon Hatlarını Çöz',
+            splashSub: 'Rayları Aç • Treni Kurtar',
+            splashSkip: 'Geçmek için dokun',
+            playBtn: 'OYNA',
+            levelSub: (lvl, hc) => hc ? `Seviye ${lvl} • HARDCORE` : `Seviye ${lvl}`,
+            levelHeader: (lvl) => `${lvl}. Seviye`,
+            diffEasy: 'Kolay',
+            diffNormal: 'Normal',
+            diffMaster: 'Usta',
+            diffHardcore: 'HARDCORE',
+            settingsTitle: 'Ayarlar',
+            labelLang: '🌐 Dil / Language',
+            labelSound: '🔊 Ses Efektleri',
+            labelHaptic: '📳 Titreşim',
+            doneBtn: 'Tamam',
+            toastHardcore: (g, t) => `🔥 HARDCORE İSTASYON (${g}×${g} • ${t} Tren)`,
+            toastSwitchFixed: 'Hat açıldı: Makaslar yeniden düzenlendi',
+            toastEmergencySwitch: 'Acil çıkış hattı açıldı',
+            toastNoHints: 'İpucu hakkın kalmadı (×0)',
+            gameOverTitle: 'Canlar Tükendi!',
+            gameOverDesc: 'Trenler birbirine çarptı. Yeni denemede çıkış sırasını dikkatle planla!',
+            retryBtn: 'Tekrar Oyna',
+            winHardcoreTitle: (lvl) => `${lvl}. Seviye (HARDCORE) Geçildi!`,
+            winHardcoreDesc: 'Devasa labirent ağını ustalıkla çözdün! Sıradaki seviyede normal ilerleyişe dönülüyor.',
+            winNormalTitle: (lvl) => `${lvl}. Seviye Tamamlandı!`,
+            winNormalDesc: 'Tüm trenler virajları güvenle dönerek istasyondan çıktı.',
+            nextLevelBtn: 'Sonraki Seviye',
+            titleRestart: 'Seviyeyi Yeniden Başlat',
+            titleHint: 'Çıkabilecek Treni Göster',
+            titleGrid: 'Izgara Çizgilerini Aç/Kapat',
+            titleZoomReset: 'Yakınlaştırmayı Sıfırla',
+            titleMenu: 'Ana Menü',
+            titleSettings: 'Ayarlar'
+        },
+        en: {
+            docTitle: GAME_BRAND_TITLE,
+            crest: '🚂 Railway Puzzle',
+            menuTitle: 'TRAIN ESCAPE',
+            menuSubtitle: 'Clear the Station Tracks',
+            splashSub: 'Open the Tracks • Free the Train',
+            splashSkip: 'Tap to skip',
+            playBtn: 'PLAY',
+            levelSub: (lvl, hc) => hc ? `Level ${lvl} • HARDCORE` : `Level ${lvl}`,
+            levelHeader: (lvl) => `Level ${lvl}`,
+            diffEasy: 'Easy',
+            diffNormal: 'Normal',
+            diffMaster: 'Master',
+            diffHardcore: 'HARDCORE',
+            settingsTitle: 'Settings',
+            labelLang: '🌐 Language / Dil',
+            labelSound: '🔊 Sound Effects',
+            labelHaptic: '📳 Vibration',
+            doneBtn: 'Done',
+            toastHardcore: (g, t) => `🔥 HARDCORE YARD (${g}×${g} • ${t} Trains)`,
+            toastSwitchFixed: 'Track cleared: Switches realigned',
+            toastEmergencySwitch: 'Emergency exit route opened',
+            toastNoHints: 'No hints remaining (×0)',
+            gameOverTitle: 'Out of Hearts!',
+            gameOverDesc: 'Trains collided on the tracks. Plan the departure order carefully on your next run!',
+            retryBtn: 'Play Again',
+            winHardcoreTitle: (lvl) => `Level ${lvl} (HARDCORE) Cleared!`,
+            winHardcoreDesc: 'You conquered the massive maze yard! Returning to standard progression next.',
+            winNormalTitle: (lvl) => `Level ${lvl} Completed!`,
+            winNormalDesc: 'All trains rounded the curves safely and exited the station.',
+            nextLevelBtn: 'Next Level',
+            titleRestart: 'Restart Level',
+            titleHint: 'Highlight Movable Train',
+            titleGrid: 'Toggle Grid Lines',
+            titleZoomReset: 'Reset Zoom',
+            titleMenu: 'Main Menu',
+            titleSettings: 'Settings'
         }
-      }
-    } catch (e) {}
-    const merged = Object.assign({}, defaultState, loaded || {});
-    merged.level = Math.max(1, parseInt(merged.level, 10) || 1);
-    merged.hints = Math.max(0, Number.isFinite(merged.hints) ? parseInt(merged.hints, 10) : 3);
-    merged.sound = merged.sound !== false;
-    merged.haptic = merged.haptic !== false;
-    merged.grid = merged.grid !== false;
-    merged.lang = merged.lang === 'en' ? 'en' : 'tr';
-    saveProgress(merged);
-    return merged;
-  }
-
-  function saveProgress(st) {
-    try {
-      localStorage.setItem(SAVE_KEY, JSON.stringify(st));
-    } catch (e) {}
-  }
-
-  const state = loadProgress();
-
-  const I18N = {
-    tr: {
-      title: 'TRAIN ESCAPE',
-      subtitle: 'Makasları Çöz, İstasyonu Boşalt',
-      splashSub: 'Rayları Aç • Treni Kurtar',
-      splashSkip: 'Geçmek için dokun',
-      play: 'OYNA',
-      levelWord: 'Seviye',
-      stationWord: 'İstasyon',
-      settings: 'Ayarlar',
-      sound: 'Ses Efektleri',
-      haptic: 'Titreşim',
-      lang: 'Dil / Language',
-      on: 'AÇIK',
-      off: 'KAPALI',
-      ok: 'Tamam',
-      winTitle: 'İstasyon Temizlendi!',
-      winDesc: 'Tüm trenler güvenle sefere çıktı.',
-      hcWinTitle: 'HARDCORE TAMAMLANDI!',
-      hcWinDesc: 'Devasa demiryolu düğümünü başarıyla çözdün!',
-      nextLevel: 'Sonraki Seviye',
-      mainMenu: 'Ana Menü',
-      failTitle: 'Hat Kilitlendi!',
-      failDesc: '3 çarpışma hakkın doldu. Makasları yeniden dene.',
-      retry: 'Tekrar Dene',
-      blockedToast: 'Önü kapalı! Önce yolu aç.',
-      noHintsToast: 'İpucu hakkın kalmadı!',
-      hintShownToast: 'Çıkışı açık tren işaretlendi!'
-    },
-    en: {
-      title: 'TRAIN ESCAPE',
-      subtitle: 'Clear the Switches, Empty the Yard',
-      splashSub: 'Open the Tracks • Free the Train',
-      splashSkip: 'Tap to skip',
-      play: 'PLAY',
-      levelWord: 'Level',
-      stationWord: 'Station',
-      settings: 'Settings',
-      sound: 'Sound Effects',
-      haptic: 'Vibration',
-      lang: 'Language / Dil',
-      on: 'ON',
-      off: 'OFF',
-      ok: 'Done',
-      winTitle: 'Station Cleared!',
-      winDesc: 'All trains departed safely on schedule.',
-      hcWinTitle: 'HARDCORE CLEARED!',
-      hcWinDesc: 'You untangled the massive railway labyrinth!',
-      nextLevel: 'Next Level',
-      mainMenu: 'Main Menu',
-      failTitle: 'Track Locked!',
-      failDesc: 'Out of 3 hearts. Reset the switches and try again.',
-      retry: 'Try Again',
-      blockedToast: 'Path blocked! Clear the way first.',
-      noHintsToast: 'No hints remaining!',
-      hintShownToast: 'Highlighted a free train!'
-    }
-  };
-
-  function t(key) {
-    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.tr[key] || key;
-  }
-
-  function applyLanguage() {
-    document.documentElement.lang = state.lang;
-    const spSub = document.getElementById('splash-sub');
-    const spSkip = document.getElementById('splash-skip');
-    if (spSub) spSub.textContent = t('splashSub');
-    if (spSkip) spSkip.textContent = t('splashSkip');
-
-    document.getElementById('menu-title').textContent = t('title');
-    document.getElementById('menu-subtitle').textContent = t('subtitle');
-    document.getElementById('play-btn-text').textContent = t('play');
-    document.getElementById('play-btn-level').textContent = `${t('levelWord')} ${state.level}`;
-    document.getElementById('station-label').textContent = `${t('stationWord')} ${state.level}`;
-    document.getElementById('settings-title').textContent = t('settings');
-    document.getElementById('lbl-sound').textContent = t('sound');
-    document.getElementById('lbl-haptic').textContent = t('haptic');
-    document.getElementById('lbl-lang').textContent = t('lang');
-    document.getElementById('close-settings-btn').textContent = t('ok');
-    document.getElementById('result-menu-btn').textContent = t('mainMenu');
-
-    const btnSound = document.getElementById('toggle-sound');
-    btnSound.textContent = state.sound ? t('on') : t('off');
-    btnSound.classList.toggle('off', !state.sound);
-
-    const btnHaptic = document.getElementById('toggle-haptic');
-    btnHaptic.textContent = state.haptic ? t('on') : t('off');
-    btnHaptic.classList.toggle('off', !state.haptic);
-
-    document.getElementById('lang-tr').classList.toggle('active', state.lang === 'tr');
-    document.getElementById('lang-en').classList.toggle('active', state.lang === 'en');
-  }
-
-  let audioCtx = null;
-  function getAudio() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
-    return audioCtx;
-  }
-
-  function triggerHaptic(pattern) {
-    if (!state.haptic) return;
-    if (navigator.vibrate) {
-      try { navigator.vibrate(pattern); } catch (e) {}
-    }
-  }
-
-  function playDepartureSound() {
-    triggerHaptic(22);
-    if (!state.sound) return;
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-
-    const bufSize = Math.floor(ctx.sampleRate * 0.35);
-    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.14));
-    }
-    const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(950, now);
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.18, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    noise.start(now);
-
-    const osc = ctx.createOscillator();
-    const og = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(140, now);
-    osc.frequency.exponentialRampToValueAtTime(65, now + 0.16);
-    og.gain.setValueAtTime(0.16, now);
-    og.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
-    osc.connect(og);
-    og.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.18);
-  }
-
-  function playHornSound() {
-    triggerHaptic([35, 45, 55]);
-    if (!state.sound) return;
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-
-    [277.18, 349.23].forEach((freq) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.linearRampToValueAtTime(freq * 0.97, now + 0.38);
-
-      const lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.setValueAtTime(1100, now);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.11, now + 0.04);
-      gain.gain.setValueAtTime(0.11, now + 0.26);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
-
-      osc.connect(lp);
-      lp.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.43);
-    });
-  }
-
-  function playVictoryBell() {
-    triggerHaptic([30, 50, 60]);
-    if (!state.sound) return;
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      const t0 = now + idx * 0.09;
-      osc.frequency.setValueAtTime(freq, t0);
-      gain.gain.setValueAtTime(0.14, t0);
-      gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.55);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t0);
-      osc.stop(t0 + 0.56);
-    });
-  }
-
-  const heroCanvas = document.getElementById('hero-canvas');
-  const hCtx = heroCanvas.getContext('2d');
-  let heroTick = 0;
-
-  function drawHeroMenu() {
-    if (document.getElementById('menu-screen').classList.contains('hidden')) return;
-    heroTick += 0.03;
-    const W = heroCanvas.width;
-    const H = heroCanvas.height;
-    hCtx.clearRect(0, 0, W, H);
-
-    hCtx.strokeStyle = 'rgba(110, 82, 50, 0.14)';
-    hCtx.lineWidth = 2;
-    hCtx.beginPath();
-    hCtx.arc(W * 0.5, H * 0.52, 165, 0, Math.PI * 2);
-    hCtx.stroke();
-
-    const railY = H * 0.76;
-    hCtx.fillStyle = '#6d4e32';
-    for (let x = 20; x < W - 20; x += 28) {
-      hCtx.fillRect(x, railY - 6, 14, 18);
-    }
-    hCtx.strokeStyle = '#3b322b';
-    hCtx.lineWidth = 5;
-    hCtx.beginPath();
-    hCtx.moveTo(16, railY);
-    hCtx.lineTo(W - 16, railY);
-    hCtx.stroke();
-    hCtx.strokeStyle = '#b8a996';
-    hCtx.lineWidth = 2;
-    hCtx.beginPath();
-    hCtx.moveTo(16, railY - 1);
-    hCtx.lineTo(W - 16, railY - 1);
-    hCtx.stroke();
-
-    const bob = Math.sin(heroTick * 2.2) * 2.2;
-    const baseX = W * 0.21;
-    const baseY = railY - 8 + bob;
-
-    hCtx.fillStyle = '#4a251d';
-    hCtx.strokeStyle = '#24150e';
-    hCtx.lineWidth = 3;
-    hCtx.beginPath();
-    hCtx.roundRect(baseX, baseY - 84, 118, 66, 8);
-    hCtx.fill();
-    hCtx.stroke();
-
-    hCtx.fillStyle = '#241f1c';
-    hCtx.beginPath();
-    hCtx.ellipse(baseX + 59, baseY - 84, 48, 16, 0, Math.PI, 0);
-    hCtx.fill();
-
-    hCtx.fillStyle = '#d49b38';
-    hCtx.fillRect(baseX + 8, baseY - 56, 102, 6);
-
-    const cabX = baseX + 128;
-    hCtx.fillStyle = '#6e261c';
-    hCtx.beginPath();
-    hCtx.roundRect(cabX, baseY - 122, 92, 104, 8);
-    hCtx.fill();
-    hCtx.stroke();
-
-    hCtx.fillStyle = '#2d241e';
-    hCtx.beginPath();
-    hCtx.roundRect(cabX - 8, baseY - 132, 108, 14, 6);
-    hCtx.fill();
-    hCtx.stroke();
-
-    hCtx.fillStyle = '#f7d999';
-    hCtx.beginPath();
-    hCtx.roundRect(cabX + 20, baseY - 104, 52, 38, 6);
-    hCtx.fill();
-    hCtx.stroke();
-
-    const boilX = cabX + 92;
-    hCtx.fillStyle = '#2d2926';
-    hCtx.beginPath();
-    hCtx.roundRect(boilX, baseY - 96, 155, 78, [0, 14, 14, 0]);
-    hCtx.fill();
-    hCtx.stroke();
-
-    hCtx.fillStyle = '#d9a13b';
-    [28, 76, 124].forEach((ox) => {
-      hCtx.fillRect(boilX + ox, baseY - 96, 7, 78);
-    });
-
-    hCtx.fillStyle = '#241f1c';
-    hCtx.beginPath();
-    hCtx.moveTo(boilX + 114, baseY - 96);
-    hCtx.lineTo(boilX + 106, baseY - 138);
-    hCtx.lineTo(boilX + 142, baseY - 138);
-    hCtx.lineTo(boilX + 134, baseY - 96);
-    hCtx.closePath();
-    hCtx.fill();
-    hCtx.stroke();
-    hCtx.fillStyle = '#d9a13b';
-    hCtx.fillRect(boilX + 104, baseY - 142, 40, 7);
-
-    hCtx.fillStyle = '#d9a13b';
-    hCtx.beginPath();
-    hCtx.arc(boilX + 58, baseY - 96, 18, Math.PI, 0);
-    hCtx.fill();
-    hCtx.stroke();
-
-    hCtx.fillStyle = '#5c2218';
-    hCtx.beginPath();
-    hCtx.moveTo(boilX + 155, baseY - 38);
-    hCtx.lineTo(boilX + 192, baseY - 8);
-    hCtx.lineTo(boilX + 155, baseY - 8);
-    hCtx.closePath();
-    hCtx.fill();
-    hCtx.stroke();
-
-    const lampX = boilX + 160;
-    const lampY = baseY - 68;
-    const grad = hCtx.createLinearGradient(lampX, lampY, lampX + 160, lampY);
-    grad.addColorStop(0, 'rgba(255, 224, 130, 0.55)');
-    grad.addColorStop(1, 'rgba(255, 224, 130, 0)');
-    hCtx.fillStyle = grad;
-    hCtx.beginPath();
-    hCtx.moveTo(lampX, lampY - 10);
-    hCtx.lineTo(lampX + 160, lampY - 48);
-    hCtx.lineTo(lampX + 160, lampY + 48);
-    hCtx.lineTo(lampX, lampY + 10);
-    hCtx.closePath();
-    hCtx.fill();
-
-    hCtx.fillStyle = '#ffea9f';
-    hCtx.beginPath();
-    hCtx.arc(lampX, lampY, 10, 0, Math.PI * 2);
-    hCtx.fill();
-    hCtx.stroke();
-
-    const wheelPositions = [
-      { x: baseX + 34, r: 16 },
-      { x: baseX + 86, r: 16 },
-      { x: cabX + 46, r: 22 },
-      { x: boilX + 46, r: 22 },
-      { x: boilX + 104, r: 22 },
-      { x: boilX + 144, r: 14 }
-    ];
-    wheelPositions.forEach((w) => {
-      hCtx.fillStyle = '#26211e';
-      hCtx.beginPath();
-      hCtx.arc(w.x, railY - w.r + 2, w.r, 0, Math.PI * 2);
-      hCtx.fill();
-      hCtx.strokeStyle = '#d9a13b';
-      hCtx.lineWidth = 2.5;
-      hCtx.stroke();
-      hCtx.fillStyle = '#d9a13b';
-      hCtx.beginPath();
-      hCtx.arc(w.x, railY - w.r + 2, 4, 0, Math.PI * 2);
-      hCtx.fill();
-    });
-
-    for (let i = 0; i < 4; i++) {
-      const phase = (heroTick * 0.7 + i * 0.25) % 1;
-      const sx = boilX + 124 - phase * 140;
-      const sy = baseY - 150 - phase * 65;
-      const sr = 10 + phase * 22;
-      hCtx.fillStyle = `rgba(255, 252, 245, ${(1 - phase) * 0.55})`;
-      hCtx.beginPath();
-      hCtx.arc(sx, sy, sr, 0, Math.PI * 2);
-      hCtx.fill();
-    }
-
-    requestAnimationFrame(drawHeroMenu);
-  }
-
-  const PALETTE = [
-    { body: '#7c2d23', trim: '#e0a93a' },
-    { body: '#264653', trim: '#e9c46a' },
-    { body: '#3a5a40', trim: '#dad7cd' },
-    { body: '#6b4423', trim: '#f4a261' },
-    { body: '#4a304d', trim: '#e6b89c' },
-    { body: '#8c5319', trim: '#ffe8a3' }
-  ];
-
-  const DIRS = [
-    { dx: 1, dy: 0 },
-    { dx: -1, dy: 0 },
-    { dx: 0, dy: 1 },
-    { dx: 0, dy: -1 }
-  ];
-
-  function isHardcoreLevel(lvl) {
-    return lvl >= 10 && lvl % 5 === 0;
-  }
-
-  function getLevelConfig(lvl) {
-    if (isHardcoreLevel(lvl)) {
-      const tier = Math.floor((lvl - 10) / 5);
-      const size = Math.min(28, 18 + tier * 2);
-      const targetTrains = Math.min(160, 72 + tier * 18);
-      return { size, targetTrains, hardcore: true, maxLen: 8 };
-    }
-    if (lvl === 1) return { size: 5, targetTrains: 4, hardcore: false, maxLen: 3 };
-    if (lvl === 2) return { size: 6, targetTrains: 6, hardcore: false, maxLen: 3 };
-    if (lvl === 3) return { size: 7, targetTrains: 9, hardcore: false, maxLen: 4 };
-    const size = Math.min(18, 7 + Math.floor(lvl / 2));
-    const targetTrains = Math.min(64, 8 + lvl * 3);
-    return { size, targetTrains, hardcore: false, maxLen: 5 };
-  }
-
-  function canTrainExit(train, occupiedSet, gridSize) {
-    const head = train.cells[0];
-    let cx = head.x + train.dir.dx;
-    let cy = head.y + train.dir.dy;
-    while (cx >= 0 && cx < gridSize && cy >= 0 && cy < gridSize) {
-      if (occupiedSet.has(`${cx},${cy}`)) return false;
-      cx += train.dir.dx;
-      cy += train.dir.dy;
-    }
-    return true;
-  }
-
-  function isLevelCompletelySolvable(trains, gridSize) {
-    const remaining = trains.slice();
-    while (remaining.length > 0) {
-      const occ = new Set();
-      for (const tr of remaining) {
-        for (const c of tr.cells) occ.add(`${c.x},${c.y}`);
-      }
-      let moved = false;
-      for (let i = 0; i < remaining.length; i++) {
-        if (canTrainExit(remaining[i], occ, gridSize)) {
-          remaining.splice(i, 1);
-          moved = true;
-          break;
-        }
-      }
-      if (!moved) return false;
-    }
-    return true;
-  }
-
-  function generateLevel(lvl) {
-    const cfg = getLevelConfig(lvl);
-    const N = cfg.size;
-    const trains = [];
-    const occ = new Set();
-    let idCounter = 1;
-
-    const maxAttempts = cfg.hardcore ? 3500 : 1200;
-    for (let attempt = 0; attempt < maxAttempts && trains.length < cfg.targetTrains; attempt++) {
-      const hx = Math.floor(Math.random() * N);
-      const hy = Math.floor(Math.random() * N);
-      if (occ.has(`${hx},${hy}`)) continue;
-
-      const dir = DIRS[Math.floor(Math.random() * DIRS.length)];
-      const desiredLen = 2 + Math.floor(Math.random() * (cfg.maxLen - 1));
-      const cells = [{ x: hx, y: hy }];
-      const localSet = new Set([`${hx},${hy}`]);
-
-      let prev = { x: hx, y: hy };
-      let backDir = { dx: -dir.dx, dy: -dir.dy };
-
-      for (let step = 1; step < desiredLen; step++) {
-        const candidates = [];
-        for (const d of DIRS) {
-          if (d.dx === -backDir.dx && d.dy === -backDir.dy) continue;
-          const nx = prev.x + d.dx;
-          const ny = prev.y + d.dy;
-          if (nx < 0 || nx >= N || ny < 0 || ny >= N) continue;
-          const key = `${nx},${ny}`;
-          if (occ.has(key) || localSet.has(key)) continue;
-          const weight = (d.dx === backDir.dx && d.dy === backDir.dy) ? 2 : 3;
-          for (let w = 0; w < weight; w++) candidates.push({ x: nx, y: ny, d });
-        }
-        if (candidates.length === 0) break;
-        const pick = candidates[Math.floor(Math.random() * candidates.length)];
-        cells.push({ x: pick.x, y: pick.y });
-        localSet.add(`${pick.x},${pick.y}`);
-        prev = { x: pick.x, y: pick.y };
-        backDir = pick.d;
-      }
-
-      if (cells.length < 2) continue;
-
-      const palette = PALETTE[(idCounter + lvl) % PALETTE.length];
-      const candidateTrain = {
-        id: idCounter,
-        cells,
-        dir,
-        color: palette.body,
-        trim: palette.trim,
-        departing: false,
-        progress: 0,
-        speed: 0,
-        bumpOffset: 0,
-        hinted: false
-      };
-
-      trains.push(candidateTrain);
-      if (isLevelCompletelySolvable(trains, N)) {
-        for (const k of localSet) occ.add(k);
-        idCounter++;
-      } else {
-        trains.pop();
-      }
-    }
-
-    if (trains.length < 2) {
-      return generateLevel(lvl);
-    }
-
-    return { size: N, trains, hardcore: cfg.hardcore };
-  }
-
-  const canvas = document.getElementById('game-canvas');
-  const ctx = canvas.getContext('2d');
-  const wrap = document.getElementById('canvas-wrap');
-
-  let levelData = null;
-  let hearts = 3;
-  let camZoom = 1;
-  let camX = 0;
-  let camY = 0;
-  let sparks = [];
-  let smokes = [];
-  let toastTimer = null;
-  let levelEnding = false;
-
-  function showToast(msg) {
-    const el = document.getElementById('toast-msg');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
-  }
-
-  function updateHUD() {
-    document.getElementById('station-label').textContent = `${t('stationWord')} ${state.level}`;
-    document.getElementById('play-btn-level').textContent = `${t('levelWord')} ${state.level}`;
-    const hc = document.getElementById('hc-badge');
-    hc.classList.toggle('active', Boolean(levelData && levelData.hardcore));
-
-    for (let i = 1; i <= 3; i++) {
-      document.getElementById(`h${i}`).classList.toggle('lost', i > hearts);
-    }
-
-    const hintBadge = document.getElementById('hint-badge');
-    hintBadge.textContent = `×${state.hints}`;
-    document.getElementById('hint-btn').classList.toggle('disabled', state.hints <= 0);
-    document.getElementById('zoom-reset-btn').textContent = `${camZoom.toFixed(1)}x`;
-  }
-
-  function resetCamera() {
-    camZoom = 1;
-    camX = 0;
-    camY = 0;
-    updateHUD();
-  }
-
-  function startLevel(lvl) {
-    state.level = lvl;
-    saveProgress(state);
-    levelData = generateLevel(lvl);
-    hearts = 3;
-    sparks = [];
-    smokes = [];
-    levelEnding = false;
-    resetCamera();
-    updateHUD();
-  }
-
-  function getBoardMetrics() {
-    const rect = wrap.getBoundingClientRect();
-    const W = rect.width;
-    const H = rect.height;
-    const pad = 26;
-    const boardPx = Math.min(W - pad * 2, H - pad * 2);
-    const cellPx = boardPx / levelData.size;
-    const originX = (W - boardPx) / 2;
-    const originY = (H - boardPx) / 2;
-    return { W, H, boardPx, cellPx, originX, originY };
-  }
-
-  function screenToBoard(sx, sy) {
-    const { W, H, originX, originY, cellPx } = getBoardMetrics();
-    const cx = W / 2;
-    const cy = H / 2;
-    const wx = (sx - cx - camX) / camZoom + cx;
-    const wy = (sy - cy - camY) / camZoom + cy;
-    const gx = Math.floor((wx - originX) / cellPx);
-    const gy = Math.floor((wy - originY) / cellPx);
-    return { gx, gy, wx, wy };
-  }
-
-  function buildTrainPath(tr) {
-    const pts = [];
-    for (let i = tr.cells.length - 1; i >= 0; i--) {
-      pts.push({ x: tr.cells[i].x + 0.5, y: tr.cells[i].y + 0.5 });
-    }
-    const head = tr.cells[0];
-    const ext = levelData.size + 4;
-    pts.push({
-      x: head.x + 0.5 + tr.dir.dx * ext,
-      y: head.y + 0.5 + tr.dir.dy * ext
-    });
-    return pts;
-  }
-
-  function samplePathAtDistance(pts, dist) {
-    let rem = dist;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const a = pts[i];
-      const b = pts[i + 1];
-      const segLen = Math.hypot(b.x - a.x, b.y - a.y);
-      if (segLen < 1e-6) continue;
-      if (rem <= segLen || i === pts.length - 2) {
-        const ratio = Math.max(0, Math.min(1, rem / segLen));
-        return {
-          x: a.x + (b.x - a.x) * ratio,
-          y: a.y + (b.y - a.y) * ratio,
-          angle: Math.atan2(b.y - a.y, b.x - a.x)
+    };
+
+    function loadPersistentState() {
+        const fallback = {
+            schemaVersion: 1,
+            level: 1,
+            hints: 3,
+            lang: 'tr',
+            sound: true,
+            haptic: true
         };
-      }
-      rem -= segLen;
-    }
-    const last = pts[pts.length - 1];
-    return { x: last.x, y: last.y, angle: 0 };
-  }
 
-  function handleTrainTap(gx, gy) {
-    if (!levelData || levelEnding) return;
-    const hit = levelData.trains.find(
-      (tr) => !tr.departing && tr.cells.some((c) => c.x === gx && c.y === gy)
-    );
-    if (!hit) return;
+        // Önce mevcut SAVE_KEY, yoksa önceki sürüm SAVE_KEY kontrolü
+        for (const key of [SAVE_KEY, ...LEGACY_SAVE_KEYS]) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === 'object') {
+                        const lvl = parseInt(parsed.level, 10);
+                        const hnts = parseInt(parsed.hints, 10);
+                        const loaded = {
+                            schemaVersion: 1,
+                            level: (!isNaN(lvl) && lvl >= 1) ? lvl : 1,
+                            hints: (!isNaN(hnts) && hnts >= 0) ? hnts : 3,
+                            lang: parsed.lang === 'en' ? 'en' : 'tr',
+                            sound: typeof parsed.sound === 'boolean' ? parsed.sound : true,
+                            haptic: typeof parsed.haptic === 'boolean' ? parsed.haptic : true
+                        };
+                        if (key !== SAVE_KEY) writePersistentState(loaded);
+                        return loaded;
+                    }
+                }
+            } catch (_) {}
+        }
 
-    const occ = new Set();
-    for (const tr of levelData.trains) {
-      if (tr.departing) continue;
-      for (const c of tr.cells) occ.add(`${c.x},${c.y}`);
-    }
+        // Daha eski bağımsız anahtarlardan veri taşıma (migration)
+        let migratedLevel = fallback.level;
+        for (const k of LEGACY_LEVEL_KEYS) {
+            try {
+                const v = parseInt(localStorage.getItem(k) || '', 10);
+                if (!isNaN(v) && v >= 1) {
+                    migratedLevel = v;
+                    break;
+                }
+            } catch (_) {}
+        }
 
-    if (canTrainExit(hit, occ, levelData.size)) {
-      hit.departing = true;
-      hit.hinted = false;
-      hit.speed = 3.5;
-      playDepartureSound();
-    } else {
-      hit.bumpOffset = 0.28;
-      playHornSound();
-      showToast(t('blockedToast'));
-      const { originX, originY, cellPx } = getBoardMetrics();
-      const sx = originX + (hit.cells[0].x + 0.5 + hit.dir.dx * 0.45) * cellPx;
-      const sy = originY + (hit.cells[0].y + 0.5 + hit.dir.dy * 0.45) * cellPx;
-      for (let i = 0; i < 12; i++) {
-        const ang = Math.random() * Math.PI * 2;
-        const spd = 1.5 + Math.random() * 3.5;
-        sparks.push({ x: sx, y: sy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1 });
-      }
-      hearts = Math.max(0, hearts - 1);
-      updateHUD();
-      if (hearts <= 0) {
-        levelEnding = true;
-        setTimeout(() => openResultModal(false), 450);
-      }
-    }
-  }
+        let migratedHints = fallback.hints;
+        try {
+            const hv = parseInt(localStorage.getItem(LEGACY_HINTS_KEY) || '', 10);
+            if (!isNaN(hv) && hv >= 0) migratedHints = hv;
+        } catch (_) {}
 
-  function openResultModal(won) {
-    const modal = document.getElementById('result-modal');
-    const titleEl = document.getElementById('result-title');
-    const descEl = document.getElementById('result-desc');
-    const primBtn = document.getElementById('result-primary-btn');
+        let migratedSound = fallback.sound;
+        let migratedHaptic = fallback.haptic;
+        for (const sk of LEGACY_SETTINGS_KEYS) {
+            try {
+                const sp = JSON.parse(localStorage.getItem(sk) || 'null');
+                if (sp && typeof sp === 'object') {
+                    if (typeof sp.sound === 'boolean') migratedSound = sp.sound;
+                    if (typeof sp.haptic === 'boolean') migratedHaptic = sp.haptic;
+                    break;
+                }
+            } catch (_) {}
+        }
 
-    if (won) {
-      playVictoryBell();
-      titleEl.textContent = levelData.hardcore ? t('hcWinTitle') : t('winTitle');
-      descEl.textContent = levelData.hardcore ? t('hcWinDesc') : t('winDesc');
-      primBtn.textContent = t('nextLevel');
-      primBtn.onclick = () => {
-        modal.classList.remove('open');
-        startLevel(state.level + 1);
-      };
-    } else {
-      titleEl.textContent = t('failTitle');
-      descEl.textContent = t('failDesc');
-      primBtn.textContent = t('retry');
-      primBtn.onclick = () => {
-        modal.classList.remove('open');
-        startLevel(state.level);
-      };
-    }
-    modal.classList.add('open');
-  }
+        const initial = {
+            schemaVersion: 1,
+            level: migratedLevel,
+            hints: migratedHints,
+            lang: (navigator.language && navigator.language.toLowerCase().startsWith('en')) ? 'en' : 'tr',
+            sound: migratedSound,
+            haptic: migratedHaptic
+        };
 
-  let lastTime = performance.now();
-
-  function render(now) {
-    const dt = Math.min(0.05, (now - lastTime) / 1000);
-    lastTime = now;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = wrap.getBoundingClientRect();
-    if (canvas.width !== Math.floor(rect.width * dpr) || canvas.height !== Math.floor(rect.height * dpr)) {
-      canvas.width = Math.floor(rect.width * dpr);
-      canvas.height = Math.floor(rect.height * dpr);
+        writePersistentState(initial);
+        return initial;
     }
 
-    ctx.save();
-    ctx.scale(dpr, dpr);
-    ctx.clearRect(0, 0, rect.width, rect.height);
+    function writePersistentState(stateObj) {
+        try {
+            localStorage.setItem(SAVE_KEY, JSON.stringify({
+                schemaVersion: 1,
+                level: Math.max(1, stateObj.level),
+                hints: Math.max(0, stateObj.hints),
+                lang: stateObj.lang === 'en' ? 'en' : 'tr',
+                sound: Boolean(stateObj.sound),
+                haptic: Boolean(stateObj.haptic)
+            }));
+        } catch (_) {}
+    }
 
-    if (levelData) {
-      const { W, H, boardPx, cellPx, originX, originY } = getBoardMetrics();
+    const saveState = loadPersistentState();
 
-      ctx.save();
-      ctx.translate(W / 2 + camX, H / 2 + camY);
-      ctx.scale(camZoom, camZoom);
-      ctx.translate(-W / 2, -H / 2);
+    function persistNow() {
+        saveState.level = Math.max(1, currentLevel);
+        saveState.hints = Math.max(0, globalHints);
+        writePersistentState(saveState);
+    }
 
-      ctx.fillStyle = '#efe2c8';
-      ctx.strokeStyle = '#6b5137';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.roundRect(originX - 8, originY - 8, boardPx + 16, boardPx + 16, 14);
-      ctx.fill();
-      ctx.stroke();
+    function t(key, ...args) {
+        const dict = I18N[saveState.lang] || I18N.tr;
+        const val = dict[key];
+        return typeof val === 'function' ? val(...args) : val;
+    }
 
-      if (state.grid) {
-        ctx.strokeStyle = 'rgba(107, 81, 55, 0.22)';
-        ctx.lineWidth = 1;
-        for (let i = 1; i < levelData.size; i++) {
-          const p = i * cellPx;
-          ctx.beginPath();
-          ctx.moveTo(originX + p, originY);
-          ctx.lineTo(originX + p, originY + boardPx);
-          ctx.stroke();
+    /**
+     * Seviye 10'dan başlayarak her 5 seviyede bir (10, 15, 20, 25...) HARDCORE seviye!
+     */
+    function isHardcoreLevel(levelNum) {
+        return levelNum >= 10 && levelNum % 5 === 0;
+    }
 
-          ctx.beginPath();
-          ctx.moveTo(originX, originY + p);
-          ctx.lineTo(originX + boardPx, originY + p);
-          ctx.stroke();
+    function getDifficultyLabel(levelNum) {
+        if (isHardcoreLevel(levelNum)) return t('diffHardcore');
+        if (levelNum <= 9) {
+            if (levelNum <= 2) return t('diffEasy');
+            if (levelNum <= 5) return t('diffNormal');
+            return t('diffMaster');
         }
-      } else {
-        ctx.fillStyle = 'rgba(107, 81, 55, 0.28)';
-        for (let r = 0; r < levelData.size; r++) {
-          for (let c = 0; c < levelData.size; c++) {
-            ctx.beginPath();
-            ctx.arc(originX + (c + 0.5) * cellPx, originY + (r + 0.5) * cellPx, 1.8, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-      }
+        const completedHardcores = Math.floor((levelNum - 5) / 5);
+        const normalStep = levelNum - completedHardcores;
+        return normalStep <= 13 ? t('diffNormal') : t('diffMaster');
+    }
 
-      for (const tr of levelData.trains) {
-        const pts = buildTrainPath(tr);
-        const totalSeg = tr.cells.length - 1;
-        if (totalSeg > 0) {
-          ctx.strokeStyle = 'rgba(92, 68, 43, 0.35)';
-          ctx.lineWidth = cellPx * 0.48;
-          ctx.lineCap = 'butt';
-          ctx.setLineDash([cellPx * 0.14, cellPx * 0.16]);
-          ctx.beginPath();
-          for (let i = 0; i <= totalSeg; i++) {
-            const px = originX + pts[i].x * cellPx;
-            const py = originY + pts[i].y * cellPx;
-            if (i === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-      }
+    // ================= WEB AUDIO API TREN SES MOTORU =================
+    let audioCtx = null;
 
-      const remaining = [];
-      for (const tr of levelData.trains) {
-        if (tr.bumpOffset > 0) {
-          tr.bumpOffset = Math.max(0, tr.bumpOffset - dt * 1.4);
+    function ensureAudioContext() {
+        if (!saveState.sound) return null;
+        if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
         }
-        if (tr.departing) {
-          tr.speed = Math.min(22, tr.speed + dt * 24);
-          tr.progress += tr.speed * dt;
+        if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+    }
+
+    function playDepartureSound() {
+        const ctxA = ensureAudioContext();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+
+        const bufferSize = Math.floor(ctxA.sampleRate * 0.72);
+        const noiseBuffer = ctxA.createBuffer(1, bufferSize, ctxA.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+            output[i] = Math.random() * 2 - 1;
         }
 
-        const pts = buildTrainPath(tr);
-        const baseAdvance = tr.progress + (tr.bumpOffset > 0 ? Math.sin(tr.bumpOffset * Math.PI * 4) * 0.18 : 0);
+        [0, 0.23].forEach((offset, idx) => {
+            const noise = ctxA.createBufferSource();
+            noise.buffer = noiseBuffer;
 
-        if (baseAdvance > tr.cells.length + levelData.size + 1.5) {
-          continue;
-        }
-        remaining.push(tr);
+            const filter = ctxA.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(idx === 0 ? 960 : 1160, now + offset);
+            filter.Q.value = 1.4;
 
-        const carLen = cellPx * 0.74;
-        const carWidth = cellPx * 0.44;
+            const gain = ctxA.createGain();
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.linearRampToValueAtTime(idx === 0 ? 0.16 : 0.13, now + offset + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.21);
 
-        for (let idx = tr.cells.length - 1; idx >= 0; idx--) {
-          const distFromTail = (tr.cells.length - 1 - idx) + baseAdvance;
-          const frontSample = samplePathAtDistance(pts, distFromTail + 0.22);
-          const rearSample = samplePathAtDistance(pts, Math.max(0, distFromTail - 0.22));
-          const midSample = samplePathAtDistance(pts, distFromTail);
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctxA.destination);
 
-          const bogieAngle = Math.atan2(frontSample.y - rearSample.y, frontSample.x - rearSample.x);
-          const cx = originX + midSample.x * cellPx;
-          const cy = originY + midSample.y * cellPx;
+            noise.start(now + offset);
+            noise.stop(now + offset + 0.23);
+        });
 
-          if (idx > 0) {
-            const nextMid = samplePathAtDistance(pts, distFromTail + 1);
-            ctx.strokeStyle = '#2b221a';
-            ctx.lineWidth = Math.max(2, cellPx * 0.08);
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.lineTo(originX + nextMid.x * cellPx, originY + nextMid.y * cellPx);
-            ctx.stroke();
-          }
+        [0.05, 0.16, 0.27, 0.37].forEach((tOffset) => {
+            const osc = ctxA.createOscillator();
+            const g = ctxA.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(165, now + tOffset);
+            osc.frequency.exponentialRampToValueAtTime(68, now + tOffset + 0.055);
 
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(bogieAngle);
+            g.gain.setValueAtTime(0.11, now + tOffset);
+            g.gain.exponentialRampToValueAtTime(0.001, now + tOffset + 0.06);
 
-          if (tr.hinted) {
-            ctx.shadowColor = '#10b981';
-            ctx.shadowBlur = 14;
-          }
+            osc.connect(g);
+            g.connect(ctxA.destination);
+            osc.start(now + tOffset);
+            osc.stop(now + tOffset + 0.065);
+        });
+    }
 
-          ctx.fillStyle = tr.hinted ? '#15803d' : tr.color;
-          ctx.strokeStyle = '#221811';
-          ctx.lineWidth = Math.max(1.5, cellPx * 0.045);
-          ctx.beginPath();
-          ctx.roundRect(-carLen / 2, -carWidth / 2, carLen, carWidth, carWidth * 0.28);
-          ctx.fill();
-          ctx.stroke();
-          ctx.shadowBlur = 0;
+    function playTrainHornSound() {
+        const ctxA = ensureAudioContext();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
 
-          ctx.fillStyle = tr.trim;
-          ctx.fillRect(-carLen * 0.34, -carWidth * 0.14, carLen * 0.68, carWidth * 0.28);
+        const thudOsc = ctxA.createOscillator();
+        const thudGain = ctxA.createGain();
+        thudOsc.type = 'sine';
+        thudOsc.frequency.setValueAtTime(135, now);
+        thudOsc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+        thudGain.gain.setValueAtTime(0.22, now);
+        thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        thudOsc.connect(thudGain);
+        thudGain.connect(ctxA.destination);
+        thudOsc.start(now);
+        thudOsc.stop(now + 0.14);
 
-          if (idx === 0) {
-            ctx.fillStyle = '#1f1a16';
-            ctx.beginPath();
-            ctx.arc(carLen * 0.18, 0, carWidth * 0.24, 0, Math.PI * 2);
-            ctx.fill();
+        const freqs = [349.23, 440.0, 293.66];
+        freqs.forEach((f, i) => {
+            const osc = ctxA.createOscillator();
+            const filter = ctxA.createBiquadFilter();
+            const gain = ctxA.createGain();
 
-            ctx.fillStyle = '#ffd97d';
-            ctx.beginPath();
-            ctx.moveTo(carLen * 0.56, 0);
-            ctx.lineTo(carLen * 0.28, -carWidth * 0.32);
-            ctx.lineTo(carLen * 0.28, carWidth * 0.32);
-            ctx.closePath();
-            ctx.fill();
+            osc.type = i === 2 ? 'triangle' : 'sawtooth';
+            osc.frequency.setValueAtTime(f * 0.96, now);
+            osc.frequency.linearRampToValueAtTime(f, now + 0.045);
+            osc.frequency.setValueAtTime(f, now + 0.34);
+            osc.frequency.linearRampToValueAtTime(f * 0.94, now + 0.44);
 
-            const beam = ctx.createLinearGradient(carLen * 0.5, 0, carLen * 1.35, 0);
-            beam.addColorStop(0, 'rgba(255, 232, 145, 0.45)');
-            beam.addColorStop(1, 'rgba(255, 232, 145, 0)');
-            ctx.fillStyle = beam;
-            ctx.beginPath();
-            ctx.moveTo(carLen * 0.5, -carWidth * 0.15);
-            ctx.lineTo(carLen * 1.35, -carWidth * 0.65);
-            ctx.lineTo(carLen * 1.35, carWidth * 0.65);
-            ctx.lineTo(carLen * 0.5, carWidth * 0.15);
-            ctx.closePath();
-            ctx.fill();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1250, now);
 
-            if (tr.departing && Math.random() < 0.45) {
-              smokes.push({
-                x: cx + Math.cos(bogieAngle) * carLen * 0.15,
-                y: cy + Math.sin(bogieAngle) * carLen * 0.15,
-                r: cellPx * 0.12,
-                life: 1
-              });
+            const peak = i === 2 ? 0.075 : 0.065;
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(peak, now + 0.035);
+            gain.gain.setValueAtTime(peak * 0.9, now + 0.32);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctxA.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.46);
+        });
+    }
+
+    function playVictoryChime() {
+        const ctxA = ensureAudioContext();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+            const t = now + idx * 0.09;
+            const osc = ctxA.createOscillator();
+            const gain = ctxA.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.14, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+            osc.connect(gain);
+            gain.connect(ctxA.destination);
+            osc.start(t);
+            osc.stop(t + 0.44);
+        });
+    }
+
+    function triggerHaptic(pattern) {
+        if (!saveState.haptic) return;
+        try {
+            if (navigator && typeof navigator.vibrate === 'function') {
+                navigator.vibrate(pattern);
             }
-          }
+        } catch (_) {}
+    }
 
-          ctx.restore();
+    // ================= ANA MENÜ BÜYÜK VİNTAGE LOKOMOTİF SAHNESİ =================
+    const heroCanvas = document.getElementById('heroCanvas');
+    const heroCtx = heroCanvas.getContext('2d');
+    const heroSmoke = [];
+    let heroTick = 0;
+
+    function resizeHeroCanvas() {
+        const rect = heroCanvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        heroCanvas.width = Math.floor(rect.width * dpr);
+        heroCanvas.height = Math.floor(rect.height * dpr);
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawHeroScene() {
+        const w = heroCanvas.clientWidth || 360;
+        const h = heroCanvas.clientHeight || 225;
+        heroTick += 0.045;
+
+        heroCtx.clearRect(0, 0, w, h);
+
+        const bgGrad = heroCtx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, '#f7efe0');
+        bgGrad.addColorStop(0.68, '#e9dcc4');
+        bgGrad.addColorStop(1, '#d3be98');
+        heroCtx.fillStyle = bgGrad;
+        heroCtx.fillRect(0, 0, w, h);
+
+        heroCtx.fillStyle = 'rgba(155, 131, 96, 0.25)';
+        heroCtx.beginPath();
+        heroCtx.moveTo(0, h * 0.68);
+        heroCtx.quadraticCurveTo(w * 0.28, h * 0.50, w * 0.58, h * 0.64);
+        heroCtx.quadraticCurveTo(w * 0.82, h * 0.74, w, h * 0.56);
+        heroCtx.lineTo(w, h);
+        heroCtx.lineTo(0, h);
+        heroCtx.closePath();
+        heroCtx.fill();
+
+        const groundY = h * 0.79;
+
+        heroCtx.fillStyle = '#8b7355';
+        heroCtx.fillRect(0, groundY + 4, w, h - groundY);
+
+        const sleeperScroll = (heroTick * 24) % 26;
+        heroCtx.fillStyle = '#4e3824';
+        for (let sx = -30 - sleeperScroll; sx < w + 30; sx += 26) {
+            heroCtx.fillRect(sx, groundY + 2, 14, 7);
         }
-      }
 
-      levelData.trains = remaining;
+        heroCtx.fillStyle = '#4b4843';
+        heroCtx.fillRect(0, groundY - 2, w, 4.5);
+        heroCtx.fillStyle = '#dfd8ca';
+        heroCtx.fillRect(0, groundY - 2, w, 1.3);
 
-      for (let i = smokes.length - 1; i >= 0; i--) {
-        const s = smokes[i];
-        s.life -= dt * 1.6;
-        s.r += dt * 14;
-        if (s.life <= 0) {
-          smokes.splice(i, 1);
-          continue;
+        const idleBob = Math.sin(heroTick * 2.2) * 1.1;
+        const locoScale = Math.min(w / 370, h / 225);
+        const cx = w * 0.52;
+        const baseY = groundY - 2 + idleBob;
+
+        heroCtx.save();
+        heroCtx.translate(cx, baseY);
+        heroCtx.scale(locoScale, locoScale);
+
+        const beamGrad = heroCtx.createLinearGradient(118, -36, 225, -24);
+        beamGrad.addColorStop(0, 'rgba(255, 232, 150, 0.45)');
+        beamGrad.addColorStop(1, 'rgba(255, 232, 150, 0)');
+        heroCtx.fillStyle = beamGrad;
+        heroCtx.beginPath();
+        heroCtx.moveTo(118, -42);
+        heroCtx.lineTo(225, -66);
+        heroCtx.lineTo(225, 0);
+        heroCtx.lineTo(118, -28);
+        heroCtx.closePath();
+        heroCtx.fill();
+
+        heroCtx.fillStyle = '#1f1b18';
+        heroCtx.fillRect(-124, -22, 236, 10);
+        heroCtx.fillStyle = '#c89b3c';
+        heroCtx.fillRect(-124, -23, 236, 2);
+
+        heroCtx.fillStyle = '#29231f';
+        heroCtx.beginPath();
+        heroCtx.moveTo(106, -22);
+        heroCtx.lineTo(132, -2);
+        heroCtx.lineTo(106, -2);
+        heroCtx.closePath();
+        heroCtx.fill();
+        heroCtx.strokeStyle = '#c89b3c';
+        heroCtx.lineWidth = 1.2;
+        heroCtx.stroke();
+
+        heroCtx.fillStyle = '#24354a';
+        heroCtx.fillRect(-122, -62, 54, 40);
+        heroCtx.strokeStyle = '#c89b3c';
+        heroCtx.lineWidth = 1.5;
+        heroCtx.strokeRect(-121, -61, 52, 38);
+        heroCtx.fillStyle = '#1b1918';
+        heroCtx.beginPath();
+        heroCtx.moveTo(-118, -62);
+        heroCtx.quadraticCurveTo(-95, -75, -72, -62);
+        heroCtx.fill();
+
+        heroCtx.fillStyle = '#1a1714';
+        heroCtx.fillRect(-68, -20, 8, 5);
+
+        heroCtx.fillStyle = '#273a52';
+        heroCtx.fillRect(-60, -76, 56, 54);
+        heroCtx.strokeStyle = '#c89b3c';
+        heroCtx.lineWidth = 1.6;
+        heroCtx.strokeRect(-59, -75, 54, 52);
+
+        heroCtx.fillStyle = '#5e2625';
+        heroCtx.beginPath();
+        heroCtx.moveTo(-66, -76);
+        heroCtx.quadraticCurveTo(-32, -85, 2, -76);
+        heroCtx.lineTo(0, -72);
+        heroCtx.lineTo(-64, -72);
+        heroCtx.closePath();
+        heroCtx.fill();
+
+        heroCtx.fillStyle = '#f2d488';
+        heroCtx.fillRect(-48, -66, 22, 18);
+        heroCtx.strokeStyle = '#182331';
+        heroCtx.lineWidth = 2;
+        heroCtx.strokeRect(-48, -66, 22, 18);
+
+        const boilerGrad = heroCtx.createLinearGradient(0, -68, 0, -22);
+        boilerGrad.addColorStop(0, '#3a5373');
+        boilerGrad.addColorStop(0.45, '#273a52');
+        boilerGrad.addColorStop(1, '#182433');
+        heroCtx.fillStyle = boilerGrad;
+        heroCtx.fillRect(-4, -64, 108, 42);
+
+        heroCtx.fillStyle = '#1f2429';
+        heroCtx.fillRect(82, -64, 24, 42);
+
+        heroCtx.fillStyle = '#c89b3c';
+        [18, 48, 80, 103].forEach((bx) => {
+            heroCtx.fillRect(bx, -64, 3, 42);
+            heroCtx.fillStyle = '#f2d28b';
+            for (let ry = -58; ry <= -28; ry += 10) {
+                heroCtx.beginPath();
+                heroCtx.arc(bx + 1.5, ry, 1.1, 0, Math.PI * 2);
+                heroCtx.fill();
+            }
+            heroCtx.fillStyle = '#c89b3c';
+        });
+
+        heroCtx.fillStyle = '#c89b3c';
+        heroCtx.beginPath();
+        heroCtx.arc(28, -64, 10, Math.PI, 0);
+        heroCtx.fill();
+
+        heroCtx.fillStyle = '#2d425c';
+        heroCtx.beginPath();
+        heroCtx.arc(58, -64, 8, Math.PI, 0);
+        heroCtx.fill();
+
+        heroCtx.fillStyle = '#1f2328';
+        heroCtx.beginPath();
+        heroCtx.moveTo(89, -64);
+        heroCtx.lineTo(86, -88);
+        heroCtx.lineTo(102, -88);
+        heroCtx.lineTo(99, -64);
+        heroCtx.closePath();
+        heroCtx.fill();
+        heroCtx.fillStyle = '#c89b3c';
+        heroCtx.fillRect(85, -90, 18, 3.5);
+
+        heroCtx.fillStyle = '#22201e';
+        heroCtx.fillRect(106, -44, 10, 12);
+        heroCtx.fillStyle = '#fff5c4';
+        heroCtx.beginPath();
+        heroCtx.arc(116, -38, 5, 0, Math.PI * 2);
+        heroCtx.fill();
+
+        const wheelAngle = heroTick * 2.4;
+        const drawSpokedWheel = (wx, wy, r) => {
+            heroCtx.save();
+            heroCtx.translate(wx, wy);
+            heroCtx.fillStyle = '#1b1815';
+            heroCtx.beginPath();
+            heroCtx.arc(0, 0, r, 0, Math.PI * 2);
+            heroCtx.fill();
+
+            heroCtx.strokeStyle = '#c89b3c';
+            heroCtx.lineWidth = 2;
+            heroCtx.beginPath();
+            heroCtx.arc(0, 0, r - 2, 0, Math.PI * 2);
+            heroCtx.stroke();
+
+            heroCtx.rotate(wheelAngle);
+            heroCtx.strokeStyle = '#6c2a29';
+            heroCtx.lineWidth = 1.8;
+            for (let s = 0; s < 4; s++) {
+                heroCtx.rotate(Math.PI / 4);
+                heroCtx.beginPath();
+                heroCtx.moveTo(-r + 3, 0);
+                heroCtx.lineTo(r - 3, 0);
+                heroCtx.stroke();
+            }
+            heroCtx.fillStyle = '#c89b3c';
+            heroCtx.beginPath();
+            heroCtx.arc(0, 0, 3.2, 0, Math.PI * 2);
+            heroCtx.fill();
+            heroCtx.restore();
+        };
+
+        drawSpokedWheel(-104, -9, 9);
+        drawSpokedWheel(-80, -9, 9);
+        drawSpokedWheel(-36, -13, 13);
+        drawSpokedWheel(4, -13, 13);
+        drawSpokedWheel(44, -13, 13);
+        drawSpokedWheel(88, -8, 8);
+
+        const rodOffsetX = Math.cos(wheelAngle) * 4;
+        const rodOffsetY = Math.sin(wheelAngle) * 4;
+        heroCtx.strokeStyle = '#d9b363';
+        heroCtx.lineWidth = 3;
+        heroCtx.beginPath();
+        heroCtx.moveTo(-36 + rodOffsetX, -13 + rodOffsetY);
+        heroCtx.lineTo(44 + rodOffsetX, -13 + rodOffsetY);
+        heroCtx.stroke();
+
+        heroCtx.restore();
+
+        if (Math.random() < 0.28) {
+            heroSmoke.push({
+                x: cx + 94 * locoScale,
+                y: baseY - 92 * locoScale,
+                vx: -0.75 - Math.random() * 0.55,
+                vy: -0.65 - Math.random() * 0.45,
+                r: 5 * locoScale,
+                alpha: 0.55
+            });
         }
-        ctx.fillStyle = `rgba(255, 250, 242, ${s.life * 0.55})`;
+
+        for (let i = heroSmoke.length - 1; i >= 0; i--) {
+            const p = heroSmoke[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.r += 0.24;
+            p.alpha -= 0.0085;
+            if (p.alpha <= 0) {
+                heroSmoke.splice(i, 1);
+                continue;
+            }
+            heroCtx.fillStyle = `rgba(255, 250, 240, ${p.alpha})`;
+            heroCtx.beginPath();
+            heroCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            heroCtx.fill();
+        }
+    }
+
+    // ================= OYUN İÇİ MOTOR =================
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const LOCO_PALETTES = [
+        { body: '#273a52', trim: '#162333', brass: '#c89b3c', roof: '#37506e' },
+        { body: '#752625', trim: '#471514', brass: '#d4a64f', roof: '#8e3534' },
+        { body: '#2f4b39', trim: '#1c2f23', brass: '#c89b3c', roof: '#436650' },
+        { body: '#734224', trim: '#492713', brass: '#d4a852', roof: '#8d5532' },
+        { body: '#2e363f', trim: '#1b2127', brass: '#c99c44', roof: '#46525e' },
+        { body: '#6e5423', trim: '#453313', brass: '#e0b85c', roof: '#8a6b31' }
+    ];
+
+    let currentLevel = saveState.level;
+    let globalHints = saveState.hints;
+
+    let activeScreen = 'menu';
+    let gridSize = 5;
+    let baseCellSize = 54;
+    let boardOffsetX = 0;
+    let boardOffsetY = 0;
+    let hearts = 3;
+    let trains = [];
+    let particles = [];
+    let showGridLines = false;
+    let hintedTrainId = null;
+    let isRoundOver = false;
+    let modalIsWin = false;
+    let safeguardCheckPending = false;
+    let toastTimeout = null;
+
+    let zoomScale = 1;
+    const MIN_ZOOM = 0.85;
+    const MAX_ZOOM = 5.5;
+    let panX = 0;
+    let panY = 0;
+
+    const activePointers = new Map();
+    let isPanCandidate = false;
+    let totalPointerMove = 0;
+    let lastPanPos = { x: 0, y: 0 };
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+    let pinchStartWorld = { x: 0, y: 0 };
+
+    // UI Elemanları
+    const menuScreen = document.getElementById('menu-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const menuCrestEl = document.getElementById('menu-crest');
+    const menuTitleEl = document.getElementById('menu-title');
+    const menuSubtitleEl = document.getElementById('menu-subtitle');
+    const playBtn = document.getElementById('btn-play');
+    const playBtnTextEl = document.getElementById('play-btn-text');
+    const playLevelLabel = document.getElementById('play-level-label');
+    const gameHeaderTitleEl = document.getElementById('game-header-title');
+    const statusRowEl = document.getElementById('status-row');
+    const trainCountEl = document.getElementById('train-count');
+    const levelTitleEl = document.getElementById('level-title');
+    const difficultyBadgeEl = document.getElementById('difficulty-badge');
+    const heartEls = document.querySelectorAll('.heart');
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalIcon = document.getElementById('modal-icon');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalActionBtn = document.getElementById('modal-action-btn');
+    const btnRestart = document.getElementById('btn-restart');
+    const btnHint = document.getElementById('btn-hint');
+    const hintCountBadge = document.getElementById('hint-count-badge');
+    const btnGrid = document.getElementById('btn-grid');
+    const zoomResetBtn = document.getElementById('zoom-reset-btn');
+    const safeguardToast = document.getElementById('safeguard-toast');
+
+    const settingsModal = document.getElementById('settings-modal');
+    const settingsTitleEl = document.getElementById('settings-title');
+    const labelLangEl = document.getElementById('label-lang');
+    const labelSoundEl = document.getElementById('label-sound');
+    const labelHapticEl = document.getElementById('label-haptic');
+    const btnCloseSettings = document.getElementById('btn-close-settings');
+    const langTrBtn = document.getElementById('lang-tr');
+    const langEnBtn = document.getElementById('lang-en');
+    const toggleSoundBtn = document.getElementById('toggle-sound');
+    const toggleHapticBtn = document.getElementById('toggle-haptic');
+
+    function applyLanguageUI() {
+        document.documentElement.lang = saveState.lang;
+        document.title = t('docTitle');
+
+        menuCrestEl.textContent = t('crest');
+        menuTitleEl.textContent = t('menuTitle');
+        menuSubtitleEl.textContent = t('menuSubtitle');
+        const spSub = document.getElementById('splash-sub');
+        const spSkip = document.getElementById('splash-skip');
+        if (spSub) spSub.textContent = t('splashSub');
+        if (spSkip) spSkip.textContent = t('splashSkip');
+        playBtnTextEl.textContent = t('playBtn');
+        gameHeaderTitleEl.textContent = t('menuTitle');
+
+        settingsTitleEl.textContent = t('settingsTitle');
+        labelLangEl.textContent = t('labelLang');
+        labelSoundEl.textContent = t('labelSound');
+        labelHapticEl.textContent = t('labelHaptic');
+        btnCloseSettings.textContent = t('doneBtn');
+
+        langTrBtn.classList.toggle('active', saveState.lang === 'tr');
+        langEnBtn.classList.toggle('active', saveState.lang === 'en');
+
+        btnRestart.title = t('titleRestart');
+        btnRestart.setAttribute('aria-label', t('titleRestart'));
+        btnHint.title = t('titleHint');
+        btnHint.setAttribute('aria-label', t('titleHint'));
+        btnGrid.title = t('titleGrid');
+        btnGrid.setAttribute('aria-label', t('titleGrid'));
+        zoomResetBtn.title = t('titleZoomReset');
+        document.getElementById('btn-back-menu').title = t('titleMenu');
+        document.getElementById('btn-back-menu').setAttribute('aria-label', t('titleMenu'));
+        document.getElementById('btn-menu-settings').title = t('titleSettings');
+        document.getElementById('btn-menu-settings').setAttribute('aria-label', t('titleSettings'));
+        document.getElementById('btn-game-settings').title = t('titleSettings');
+        document.getElementById('btn-game-settings').setAttribute('aria-label', t('titleSettings'));
+
+        updateMenuLevelLabel();
+        updateHeaderUI();
+        updateZoomUI();
+
+        if (modalOverlay.classList.contains('visible')) {
+            if (modalIsWin) {
+                const completedHardcore = isHardcoreLevel(currentLevel);
+                modalTitle.textContent = completedHardcore
+                    ? t('winHardcoreTitle', currentLevel)
+                    : t('winNormalTitle', currentLevel);
+                modalDesc.textContent = completedHardcore
+                    ? t('winHardcoreDesc')
+                    : t('winNormalDesc');
+                modalActionBtn.textContent = t('nextLevelBtn');
+            } else {
+                modalTitle.textContent = t('gameOverTitle');
+                modalDesc.textContent = t('gameOverDesc');
+                modalActionBtn.textContent = t('retryBtn');
+            }
+        }
+    }
+
+    function syncSettingsUI() {
+        toggleSoundBtn.classList.toggle('on', saveState.sound);
+        toggleSoundBtn.setAttribute('aria-checked', String(saveState.sound));
+        toggleHapticBtn.classList.toggle('on', saveState.haptic);
+        toggleHapticBtn.setAttribute('aria-checked', String(saveState.haptic));
+        langTrBtn.classList.toggle('active', saveState.lang === 'tr');
+        langEnBtn.classList.toggle('active', saveState.lang === 'en');
+    }
+
+    function updateHintBadgeUI() {
+        hintCountBadge.textContent = `×${globalHints}`;
+        hintCountBadge.classList.toggle('empty', globalHints <= 0);
+        btnHint.classList.toggle('depleted', globalHints <= 0);
+    }
+
+    function updateMenuLevelLabel() {
+        const hc = isHardcoreLevel(currentLevel);
+        playBtn.classList.toggle('hardcore-play', hc);
+        playLevelLabel.textContent = t('levelSub', currentLevel, hc);
+    }
+
+    function switchScreen(target) {
+        activeScreen = target;
+        if (target === 'menu') {
+            updateMenuLevelLabel();
+            menuScreen.classList.remove('hidden');
+            gameScreen.classList.add('hidden');
+            requestAnimationFrame(resizeHeroCanvas);
+        } else {
+            menuScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            startLevel(currentLevel);
+        }
+    }
+
+    function showToast(msg) {
+        safeguardToast.textContent = msg;
+        safeguardToast.classList.add('visible');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            safeguardToast.classList.remove('visible');
+        }, 2600);
+    }
+
+    function isLevelCompletelySolvable(trainList, size) {
+        if (!trainList || trainList.length === 0) return false;
+
+        const seenCells = new Set();
+        for (const tr of trainList) {
+            if (!tr.cells || tr.cells.length < 2) return false;
+            for (const [gx, gy] of tr.cells) {
+                if (gx < 0 || gx >= size || gy < 0 || gy >= size) return false;
+                const key = `${gx},${gy}`;
+                if (seenCells.has(key)) return false;
+                seenCells.add(key);
+            }
+        }
+
+        const remaining = trainList.map((tr, idx) => {
+            const len = tr.cells.length;
+            const head = tr.cells[len - 1];
+            const prev = tr.cells[len - 2];
+            return {
+                idx,
+                cells: tr.cells,
+                head,
+                dx: tr.dir ? tr.dir.x : (head[0] - prev[0]),
+                dy: tr.dir ? tr.dir.y : (head[1] - prev[1])
+            };
+        });
+
+        while (remaining.length > 0) {
+            let freedIndex = -1;
+            for (let i = 0; i < remaining.length; i++) {
+                const candidate = remaining[i];
+                let cx = candidate.head[0] + candidate.dx;
+                let cy = candidate.head[1] + candidate.dy;
+                let blocked = false;
+
+                while (cx >= 0 && cx < size && cy >= 0 && cy < size) {
+                    for (let j = 0; j < remaining.length; j++) {
+                        if (i === j) continue;
+                        if (remaining[j].cells.some(c => c[0] === cx && c[1] === cy)) {
+                            blocked = true;
+                            break;
+                        }
+                    }
+                    if (blocked) break;
+                    cx += candidate.dx;
+                    cy += candidate.dy;
+                }
+
+                if (!blocked) {
+                    freedIndex = i;
+                    break;
+                }
+            }
+
+            if (freedIndex === -1) return false;
+            remaining.splice(freedIndex, 1);
+        }
+
+        return true;
+    }
+
+    function generateVerifiedLevel(levelNum) {
+        const hardcore = isHardcoreLevel(levelNum);
+        let size;
+        let targetTrains;
+
+        if (hardcore) {
+            const hcTier = Math.floor((levelNum - 10) / 5);
+            size = Math.min(28, 18 + hcTier * 3);
+            targetTrains = Math.min(160, 78 + hcTier * 26);
+        } else if (levelNum <= 9) {
+            size = Math.min(12, 5 + Math.floor((levelNum - 1) * 0.88));
+            targetTrains = Math.min(28, 4 + (levelNum - 1) * 3);
+        } else {
+            const completedHardcores = Math.floor((levelNum - 5) / 5);
+            const normalStep = levelNum - completedHardcores;
+            size = Math.min(16, 10 + Math.floor((normalStep - 9) * 0.45));
+            targetTrains = Math.min(48, 22 + (normalStep - 9) * 2);
+        }
+
+        const dirs = [
+            { x: 1, y: 0 },
+            { x: -1, y: 0 },
+            { x: 0, y: 1 },
+            { x: 0, y: -1 }
+        ];
+
+        let seed = (levelNum * 0x9e3779b9 + (hardcore ? 0x51ed270b : 0x85ebca6b)) >>> 0;
+        const rng = () => {
+            seed = (seed + 0x6D2B79F5) >>> 0;
+            let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+
+        const occupied = new Set();
+        const builtTrains = [];
+
+        const allCoords = [];
+        for (let y = 0; y < size; y++) {
+            for (let x = 0; x < size; x++) {
+                allCoords.push([x, y]);
+            }
+        }
+
+        let attempts = 0;
+        const maxAttempts = hardcore ? Math.max(4800, targetTrains * 70) : Math.max(1600, targetTrains * 120);
+
+        while (builtTrains.length < targetTrains && attempts < maxAttempts) {
+            attempts++;
+
+            const pick = allCoords[Math.floor(rng() * allCoords.length)];
+            const hx = pick[0];
+            const hy = pick[1];
+            if (occupied.has(`${hx},${hy}`)) continue;
+
+            const shuffledHeadDirs = [...dirs].sort(() => rng() - 0.5);
+            let placedThisRound = false;
+
+            for (const dir of shuffledHeadDirs) {
+                const bx = hx - dir.x;
+                const by = hy - dir.y;
+                if (bx < 0 || bx >= size || by < 0 || by >= size || occupied.has(`${bx},${by}`)) {
+                    continue;
+                }
+
+                const roll = rng();
+                let desiredLen;
+                if (hardcore) {
+                    desiredLen = roll < 0.15 ? 3 : (roll < 0.45 ? 4 : (roll < 0.72 ? 5 : (roll < 0.90 ? 6 : 8)));
+                } else if (levelNum === 1) {
+                    desiredLen = roll < 0.4 ? 2 : (roll < 0.85 ? 3 : 4);
+                } else {
+                    desiredLen = roll < 0.30 ? 2 : (roll < 0.66 ? 3 : (roll < 0.90 ? 4 : 5));
+                }
+
+                const cellsFromHead = [[hx, hy], [bx, by]];
+                const localSet = new Set([`${hx},${hy}`, `${bx},${by}`]);
+
+                let curX = bx;
+                let curY = by;
+                let stepX = -dir.x;
+                let stepY = -dir.y;
+
+                while (cellsFromHead.length < desiredLen) {
+                    const candidates = [];
+                    const straightChance = hardcore ? 0.28 : 0.46;
+                    if (rng() < straightChance) {
+                        candidates.push({ x: stepX, y: stepY });
+                    }
+                    const turnDirs = [...dirs].sort(() => rng() - 0.5);
+                    for (const d of turnDirs) {
+                        if (d.x === -stepX && d.y === -stepY) continue;
+                        if (!candidates.some(c => c.x === d.x && c.y === d.y)) {
+                            candidates.push(d);
+                        }
+                    }
+
+                    let extended = false;
+                    for (const cand of candidates) {
+                        const nx = curX + cand.x;
+                        const ny = curY + cand.y;
+                        if (nx < 0 || nx >= size || ny < 0 || ny >= size) continue;
+                        const key = `${nx},${ny}`;
+                        if (occupied.has(key) || localSet.has(key)) continue;
+
+                        cellsFromHead.push([nx, ny]);
+                        localSet.add(key);
+                        curX = nx;
+                        curY = ny;
+                        stepX = cand.x;
+                        stepY = cand.y;
+                        extended = true;
+                        break;
+                    }
+
+                    if (!extended) break;
+                }
+
+                if (cellsFromHead.length < 2) continue;
+
+                const orderedCells = cellsFromHead.reverse();
+                const candidateTrain = {
+                    cells: orderedCells,
+                    dir,
+                    palette: builtTrains.length % LOCO_PALETTES.length
+                };
+
+                builtTrains.push(candidateTrain);
+
+                if (isLevelCompletelySolvable(builtTrains, size)) {
+                    for (const [gx, gy] of orderedCells) {
+                        occupied.add(`${gx},${gy}`);
+                    }
+                    placedThisRound = true;
+                    break;
+                } else {
+                    builtTrains.pop();
+                }
+            }
+
+            if (!placedThisRound && builtTrains.length >= targetTrains * 0.85 && attempts > maxAttempts * 0.7) {
+                break;
+            }
+        }
+
+        if (builtTrains.length === 0) {
+            builtTrains.push(
+                { cells: [[1, 1], [2, 1], [3, 1]], dir: { x: 1, y: 0 }, palette: 0 },
+                { cells: [[1, 3], [2, 3], [3, 3]], dir: { x: 1, y: 0 }, palette: 1 }
+            );
+        }
+
+        return {
+            hardcore,
+            gridSize: size,
+            trains: builtTrains.map(t => ({ cells: t.cells, palette: t.palette }))
+        };
+    }
+
+    function buildTrainRailPath(train) {
+        const rawPts = train.cells.map(([gx, gy]) => ({
+            x: boardOffsetX + (gx + 0.5) * baseCellSize,
+            y: boardOffsetY + (gy + 0.5) * baseCellSize
+        }));
+
+        const boardSpan = Math.max(canvas.clientWidth || 360, canvas.clientHeight || 360);
+        const exitLen = boardSpan * 1.45 + baseCellSize * (train.cells.length + 4);
+        const headPt = rawPts[rawPts.length - 1];
+
+        const controlPts = [
+            ...rawPts,
+            {
+                x: headPt.x + train.dir.x * exitLen,
+                y: headPt.y + train.dir.y * exitLen
+            }
+        ];
+
+        const poly = [controlPts[0]];
+        const cornerRadius = baseCellSize * 0.34;
+        const arcSteps = 8;
+
+        for (let i = 1; i < controlPts.length - 1; i++) {
+            const p0 = controlPts[i - 1];
+            const p1 = controlPts[i];
+            const p2 = controlPts[i + 1];
+
+            const v1x = p1.x - p0.x;
+            const v1y = p1.y - p0.y;
+            const d1 = Math.hypot(v1x, v1y) || 1;
+
+            const v2x = p2.x - p1.x;
+            const v2y = p2.y - p1.y;
+            const d2 = Math.hypot(v2x, v2y) || 1;
+
+            const u1x = v1x / d1;
+            const u1y = v1y / d1;
+            const u2x = v2x / d2;
+            const u2y = v2y / d2;
+
+            const cross = u1x * u2y - u1y * u2x;
+            if (Math.abs(cross) > 0.01) {
+                const r = Math.min(cornerRadius, d1 * 0.45, d2 * 0.45);
+                const startPt = { x: p1.x - u1x * r, y: p1.y - u1y * r };
+                const endPt = { x: p1.x + u2x * r, y: p1.y + u2y * r };
+
+                for (let s = 0; s <= arcSteps; s++) {
+                    const t = s / arcSteps;
+                    const inv = 1 - t;
+                    poly.push({
+                        x: inv * inv * startPt.x + 2 * inv * t * p1.x + t * t * endPt.x,
+                        y: inv * inv * startPt.y + 2 * inv * t * p1.y + t * t * endPt.y
+                    });
+                }
+            } else {
+                poly.push(p1);
+            }
+        }
+
+        poly.push(controlPts[controlPts.length - 1]);
+
+        const cumDist = [0];
+        for (let i = 1; i < poly.length; i++) {
+            cumDist.push(cumDist[i - 1] + Math.hypot(poly[i].x - poly[i - 1].x, poly[i].y - poly[i - 1].y));
+        }
+
+        const carInitialS = [];
+        let searchStart = 0;
+        for (let c = 0; c < rawPts.length; c++) {
+            const target = rawPts[c];
+            let bestDist = Infinity;
+            let bestS = 0;
+            for (let i = searchStart; i < poly.length; i++) {
+                const dist = Math.hypot(poly[i].x - target.x, poly[i].y - target.y);
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    bestS = cumDist[i];
+                    searchStart = i;
+                }
+                if (dist > bestDist + baseCellSize * 0.65) break;
+            }
+            carInitialS.push(bestS);
+        }
+
+        train.railPath = {
+            poly,
+            cumDist,
+            totalLen: cumDist[cumDist.length - 1],
+            carInitialS
+        };
+    }
+
+    function rebuildAllRailPaths() {
+        for (const t of trains) {
+            buildTrainRailPath(t);
+        }
+    }
+
+    function samplePathAtDistance(railPath, s) {
+        const { poly, cumDist, totalLen } = railPath;
+
+        if (s <= 0) {
+            const dx = poly[1].x - poly[0].x;
+            const dy = poly[1].y - poly[0].y;
+            const len = Math.hypot(dx, dy) || 1;
+            return {
+                x: poly[0].x + (dx / len) * s,
+                y: poly[0].y + (dy / len) * s,
+                angle: Math.atan2(dy, dx)
+            };
+        }
+
+        if (s >= totalLen) {
+            const last = poly.length - 1;
+            const dx = poly[last].x - poly[last - 1].x;
+            const dy = poly[last].y - poly[last - 1].y;
+            const len = Math.hypot(dx, dy) || 1;
+            const extra = s - totalLen;
+            return {
+                x: poly[last].x + (dx / len) * extra,
+                y: poly[last].y + (dy / len) * extra,
+                angle: Math.atan2(dy, dx)
+            };
+        }
+
+        let lo = 0;
+        let hi = cumDist.length - 2;
+        while (lo < hi) {
+            const mid = (lo + hi + 1) >> 1;
+            if (cumDist[mid] <= s) lo = mid;
+            else hi = mid - 1;
+        }
+
+        const segStart = cumDist[lo];
+        const segLen = Math.max(0.0001, cumDist[lo + 1] - segStart);
+        const ratio = (s - segStart) / segLen;
+
+        const a = poly[lo];
+        const b = poly[lo + 1];
+        return {
+            x: a.x + (b.x - a.x) * ratio,
+            y: a.y + (b.y - a.y) * ratio,
+            angle: Math.atan2(b.y - a.y, b.x - a.x)
+        };
+    }
+
+    function sampleBogiePose(railPath, centerS, wheelbase) {
+        const halfBase = wheelbase * 0.34;
+        const front = samplePathAtDistance(railPath, centerS + halfBase);
+        const rear = samplePathAtDistance(railPath, centerS - halfBase);
+        return {
+            x: (front.x + rear.x) * 0.5,
+            y: (front.y + rear.y) * 0.5,
+            angle: Math.atan2(front.y - rear.y, front.x - rear.x)
+        };
+    }
+
+    function resetZoomAndPan() {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+        updateZoomUI();
+    }
+
+    function updateZoomUI() {
+        if (Math.abs(zoomScale - 1) > 0.03 || Math.abs(panX) > 4 || Math.abs(panY) > 4) {
+            zoomResetBtn.textContent = `🔍 ${zoomScale.toFixed(1)}x`;
+            zoomResetBtn.classList.add('visible');
+        } else {
+            zoomResetBtn.classList.remove('visible');
+        }
+    }
+
+    function clampPanBounds() {
+        const w = canvas.clientWidth || 360;
+        const h = canvas.clientHeight || 360;
+        if (Math.abs(zoomScale - 1) <= 0.015) {
+            zoomScale = 1;
+            panX = 0;
+            panY = 0;
+            updateZoomUI();
+            return;
+        }
+        const spread = Math.max(0.25, Math.abs(zoomScale - 1) * 0.5 + 0.25);
+        const limitX = w * spread;
+        const limitY = h * spread;
+        panX = Math.max(-limitX, Math.min(limitX, panX));
+        panY = Math.max(-limitY, Math.min(limitY, panY));
+        updateZoomUI();
+    }
+
+    function screenToBoardCoord(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const sx = clientX - rect.left;
+        const sy = clientY - rect.top;
+        const cx = rect.width * 0.5;
+        const cy = rect.height * 0.5;
+        return {
+            x: (sx - cx - panX) / zoomScale + cx,
+            y: (sy - cy - panY) / zoomScale + cy
+        };
+    }
+
+    function startLevel(levelNum) {
+        const spec = generateVerifiedLevel(levelNum);
+
+        gridSize = spec.gridSize;
+        hearts = 3;
+        particles = [];
+        hintedTrainId = null;
+        isRoundOver = false;
+        safeguardCheckPending = true;
+        modalOverlay.classList.remove('visible');
+        resetZoomAndPan();
+
+        statusRowEl.classList.toggle('hardcore-row', spec.hardcore);
+        difficultyBadgeEl.classList.toggle('hardcore-badge', spec.hardcore);
+        canvas.classList.toggle('hardcore-board', spec.hardcore);
+
+        trains = spec.trains.map((item, idx) => {
+            const len = item.cells.length;
+            const head = item.cells[len - 1];
+            const prev = item.cells[len - 2];
+            return {
+                id: idx + 1,
+                cells: item.cells.map(c => [...c]),
+                dir: { x: head[0] - prev[0], y: head[1] - prev[1] },
+                palette: LOCO_PALETTES[item.palette % LOCO_PALETTES.length],
+                state: 'idle',
+                distanceMoved: 0,
+                speed: 0,
+                bounceTimer: 0,
+                smokeCounter: 0,
+                railPath: null
+            };
+        });
+
+        resizeCanvas();
+        updateHeaderUI();
+        updateHintBadgeUI();
+
+        if (spec.hardcore) {
+            showToast(t('toastHardcore', gridSize, trains.length));
+        }
+    }
+
+    function resizeCanvas() {
+        const wrapper = document.getElementById('canvas-wrapper');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const maxW = (wrapper && wrapper.clientWidth > 20) ? wrapper.clientWidth - 20 : Math.min(window.innerWidth - 20, 456);
+        const maxH = (wrapper && wrapper.clientHeight > 20) ? wrapper.clientHeight - 10 : Math.max(260, window.innerHeight - 200);
+
+        const sizePx = Math.max(240, Math.min(maxW, maxH, 456));
+        canvas.width = Math.max(1, Math.floor(sizePx * dpr));
+        canvas.height = Math.max(1, Math.floor(sizePx * dpr));
+        canvas.style.width = `${sizePx}px`;
+        canvas.style.height = `${sizePx}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const pad = sizePx * 0.042;
+        const usable = sizePx - pad * 2;
+        baseCellSize = usable / gridSize;
+        boardOffsetX = pad;
+        boardOffsetY = pad;
+
+        if (trains.length > 0) {
+            rebuildAllRailPaths();
+        }
+        clampPanBounds();
+    }
+
+    function updateHeaderUI() {
+        levelTitleEl.textContent = t('levelHeader', currentLevel);
+        difficultyBadgeEl.textContent = getDifficultyLabel(currentLevel);
+        const activeTrains = trains.filter(t => t.state !== 'gone').length;
+        trainCountEl.textContent = `🚂 ${activeTrains}`;
+
+        heartEls.forEach((el, i) => {
+            if (i < hearts) el.classList.remove('lost');
+            else el.classList.add('lost');
+        });
+    }
+
+    function checkExitPath(targetTrain) {
+        const head = targetTrain.cells[targetTrain.cells.length - 1];
+        let cx = head[0] + targetTrain.dir.x;
+        let cy = head[1] + targetTrain.dir.y;
+
+        while (cx >= 0 && cx < gridSize && cy >= 0 && cy < gridSize) {
+            for (const other of trains) {
+                if (other.id === targetTrain.id || other.state === 'gone' || other.state === 'escaping') continue;
+                if (other.cells.some(c => c[0] === cx && c[1] === cy)) {
+                    return { clear: false, blockerCell: [cx, cy] };
+                }
+            }
+            cx += targetTrain.dir.x;
+            cy += targetTrain.dir.y;
+        }
+        return { clear: true, blockerCell: null };
+    }
+
+    function enforceRuntimeSolvabilitySafeguard() {
+        if (isRoundOver) return;
+        const idleTrains = trains.filter(t => t.state === 'idle');
+        const escapingTrains = trains.filter(t => t.state === 'escaping');
+        if (idleTrains.length === 0 || escapingTrains.length > 0) return;
+
+        const hasClearTrain = idleTrains.some(t => checkExitPath(t).clear);
+        if (hasClearTrain) return;
+
+        const dirs = [
+            { x: 1, y: 0 },
+            { x: -1, y: 0 },
+            { x: 0, y: 1 },
+            { x: 0, y: -1 }
+        ];
+
+        for (const candidate of idleTrains) {
+            const head = candidate.cells[candidate.cells.length - 1];
+            const neck = candidate.cells[candidate.cells.length - 2];
+
+            for (const d of dirs) {
+                if (head[0] + d.x === neck[0] && head[1] + d.y === neck[1]) continue;
+                const testTrain = { ...candidate, dir: d };
+                if (checkExitPath(testTrain).clear) {
+                    candidate.dir = d;
+                    buildTrainRailPath(candidate);
+                    hintedTrainId = candidate.id;
+                    showToast(t('toastSwitchFixed'));
+                    return;
+                }
+            }
+        }
+
+        const shortest = [...idleTrains].sort((a, b) => a.cells.length - b.cells.length)[0];
+        if (shortest) {
+            shortest.state = 'escaping';
+            shortest.speed = baseCellSize * 0.026;
+            showToast(t('toastEmergencySwitch'));
+        }
+    }
+
+    function spawnSparks(gx, gy) {
+        const px = boardOffsetX + (gx + 0.5) * baseCellSize;
+        const py = boardOffsetY + (gy + 0.5) * baseCellSize;
+        for (let i = 0; i < 16; i++) {
+            const ang = Math.random() * Math.PI * 2;
+            const spd = 1.4 + Math.random() * 3.2;
+            particles.push({
+                kind: 'spark',
+                x: px,
+                y: py,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                alpha: 1,
+                decay: 0.035 + Math.random() * 0.025,
+                radius: 1.6 + Math.random() * 1.9
+            });
+        }
+    }
+
+    function spawnSmoke(x, y) {
+        particles.push({
+            kind: 'smoke',
+            x: x + (Math.random() - 0.5) * 2.2,
+            y: y + (Math.random() - 0.5) * 2.2,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: -0.45 - Math.random() * 0.4,
+            alpha: 1,
+            decay: 0.022 + Math.random() * 0.012,
+            radius: Math.max(1.6, baseCellSize * 0.055)
+        });
+    }
+
+    function onTrainTap(bx, by) {
+        if (isRoundOver || activeScreen !== 'game') return;
+
+        const gx = Math.floor((bx - boardOffsetX) / baseCellSize);
+        const gy = Math.floor((by - boardOffsetY) / baseCellSize);
+
+        if (gx < 0 || gx >= gridSize || gy < 0 || gy >= gridSize) return;
+
+        for (const train of trains) {
+            if (train.state !== 'idle') continue;
+            const clicked = train.cells.some(c => c[0] === gx && c[1] === gy);
+            if (!clicked) continue;
+
+            if (hintedTrainId === train.id) {
+                hintedTrainId = null;
+            }
+            const res = checkExitPath(train);
+
+            if (res.clear) {
+                train.state = 'escaping';
+                train.speed = baseCellSize * 0.028;
+                safeguardCheckPending = true;
+                playDepartureSound();
+                triggerHaptic(18);
+            } else {
+                train.state = 'blocked';
+                train.bounceTimer = 0;
+                hearts = Math.max(0, hearts - 1);
+                updateHeaderUI();
+                playTrainHornSound();
+                triggerHaptic([35, 30, 55]);
+
+                if (res.blockerCell) {
+                    spawnSparks(res.blockerCell[0], res.blockerCell[1]);
+                }
+
+                if (hearts <= 0) {
+                    isRoundOver = true;
+                    setTimeout(() => {
+                        showModal(
+                            false,
+                            '💥',
+                            t('gameOverTitle'),
+                            t('gameOverDesc'),
+                            t('retryBtn')
+                        );
+                    }, 480);
+                }
+            }
+            break;
+        }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+        ensureAudioContext();
+        canvas.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1) {
+            isPanCandidate = true;
+            totalPointerMove = 0;
+            lastPanPos = { x: e.clientX, y: e.clientY };
+        } else if (activePointers.size === 2) {
+            isPanCandidate = false;
+            const pts = Array.from(activePointers.values());
+            pinchStartDist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+            pinchStartScale = zoomScale;
+            const midX = (pts[0].x + pts[1].x) * 0.5;
+            const midY = (pts[0].y + pts[1].y) * 0.5;
+            pinchStartWorld = screenToBoardCoord(midX, midY);
+        }
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+            const pts = Array.from(activePointers.values());
+            const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+            const nextScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchStartScale * (dist / pinchStartDist)));
+
+            const rect = canvas.getBoundingClientRect();
+            const midX = (pts[0].x + pts[1].x) * 0.5 - rect.left;
+            const midY = (pts[0].y + pts[1].y) * 0.5 - rect.top;
+            const cx = rect.width * 0.5;
+            const cy = rect.height * 0.5;
+
+            zoomScale = nextScale;
+            panX = midX - cx - (pinchStartWorld.x - cx) * zoomScale;
+            panY = midY - cy - (pinchStartWorld.y - cy) * zoomScale;
+            clampPanBounds();
+        } else if (activePointers.size === 1 && isPanCandidate) {
+            const dx = e.clientX - lastPanPos.x;
+            const dy = e.clientY - lastPanPos.y;
+            totalPointerMove += Math.hypot(dx, dy);
+            lastPanPos = { x: e.clientX, y: e.clientY };
+
+            if (Math.abs(zoomScale - 1) > 0.015 || totalPointerMove > 11) {
+                panX += dx;
+                panY += dy;
+                clampPanBounds();
+            }
+        }
+    });
+
+    function handlePointerRelease(e) {
+        const wasTap = activePointers.size === 1 && isPanCandidate && totalPointerMove < 10;
+        const lastCoord = activePointers.get(e.pointerId) || { x: e.clientX, y: e.clientY };
+
+        activePointers.delete(e.pointerId);
+        if (canvas.hasPointerCapture(e.pointerId)) {
+            canvas.releasePointerCapture(e.pointerId);
+        }
+
+        if (activePointers.size < 2) pinchStartDist = 0;
+        if (activePointers.size === 1) {
+            const onlyPt = Array.from(activePointers.values())[0];
+            lastPanPos = { x: onlyPt.x, y: onlyPt.y };
+            isPanCandidate = true;
+            totalPointerMove = 12;
+        } else if (activePointers.size === 0) {
+            isPanCandidate = false;
+            if (wasTap) {
+                const pt = screenToBoardCoord(lastCoord.x, lastCoord.y);
+                onTrainTap(pt.x, pt.y);
+            }
+        }
+    }
+
+    canvas.addEventListener('pointerup', handlePointerRelease);
+    canvas.addEventListener('pointercancel', handlePointerRelease);
+
+    canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 0.87;
+        const nextScale = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, zoomScale * factor));
+
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const cx = rect.width * 0.5;
+        const cy = rect.height * 0.5;
+        const anchorWorld = screenToBoardCoord(e.clientX, e.clientY);
+
+        zoomScale = nextScale;
+        panX = mx - cx - (anchorWorld.x - cx) * zoomScale;
+        panY = my - cy - (anchorWorld.y - cy) * zoomScale;
+        clampPanBounds();
+    }, { passive: false });
+
+    zoomResetBtn.addEventListener('click', resetZoomAndPan);
+
+    // Ana Menü & Ayarlar Butonları
+    document.getElementById('btn-play').addEventListener('click', () => {
+        ensureAudioContext();
+        triggerHaptic(16);
+        switchScreen('game');
+    });
+
+    document.getElementById('btn-back-menu').addEventListener('click', () => {
+        triggerHaptic(12);
+        switchScreen('menu');
+    });
+
+    document.getElementById('btn-menu-settings').addEventListener('click', () => {
+        syncSettingsUI();
+        settingsModal.classList.add('visible');
+    });
+
+    document.getElementById('btn-game-settings').addEventListener('click', () => {
+        syncSettingsUI();
+        settingsModal.classList.add('visible');
+    });
+
+    btnCloseSettings.addEventListener('click', () => {
+        settingsModal.classList.remove('visible');
+    });
+
+    langTrBtn.addEventListener('click', () => {
+        if (saveState.lang === 'tr') return;
+        saveState.lang = 'tr';
+        persistNow();
+        syncSettingsUI();
+        applyLanguageUI();
+        triggerHaptic(14);
+    });
+
+    langEnBtn.addEventListener('click', () => {
+        if (saveState.lang === 'en') return;
+        saveState.lang = 'en';
+        persistNow();
+        syncSettingsUI();
+        applyLanguageUI();
+        triggerHaptic(14);
+    });
+
+    toggleSoundBtn.addEventListener('click', () => {
+        saveState.sound = !saveState.sound;
+        persistNow();
+        syncSettingsUI();
+        if (saveState.sound) {
+            ensureAudioContext();
+            playDepartureSound();
+        }
+    });
+
+    toggleHapticBtn.addEventListener('click', () => {
+        saveState.haptic = !saveState.haptic;
+        persistNow();
+        syncSettingsUI();
+        if (saveState.haptic) triggerHaptic(22);
+    });
+
+    btnRestart.addEventListener('click', () => {
+        startLevel(currentLevel);
+    });
+
+    btnHint.addEventListener('click', () => {
+        if (isRoundOver) return;
+        if (globalHints <= 0) {
+            playTrainHornSound();
+            triggerHaptic([25, 25, 25]);
+            showToast(t('toastNoHints'));
+            return;
+        }
+        enforceRuntimeSolvabilitySafeguard();
+        if (hintedTrainId !== null && trains.some(t => t.id === hintedTrainId && t.state === 'idle')) {
+            return;
+        }
+        for (const train of trains) {
+            if (train.state === 'idle' && checkExitPath(train).clear) {
+                hintedTrainId = train.id;
+                globalHints = Math.max(0, globalHints - 1);
+                persistNow();
+                updateHintBadgeUI();
+                triggerHaptic(16);
+                break;
+            }
+        }
+    });
+
+    btnGrid.addEventListener('click', () => {
+        showGridLines = !showGridLines;
+        btnGrid.classList.toggle('active-toggle', showGridLines);
+    });
+
+    modalActionBtn.addEventListener('click', () => {
+        if (modalIsWin) {
+            currentLevel++;
+            persistNow();
+            updateMenuLevelLabel();
+        }
+        startLevel(currentLevel);
+    });
+
+    function showModal(isWin, icon, title, desc, btnText) {
+        modalIsWin = isWin;
+        modalIcon.textContent = icon;
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalActionBtn.textContent = btnText;
+        modalActionBtn.classList.toggle('retry', !isWin);
+        modalOverlay.classList.add('visible');
+    }
+
+    function roundedRectPath(x, y, w, h, r) {
+        const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+        ctx.moveTo(x + rad, y);
+        ctx.lineTo(x + w - rad, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+        ctx.lineTo(x + w, y + h - rad);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+        ctx.lineTo(x + rad, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+        ctx.lineTo(x, y + rad);
+        ctx.quadraticCurveTo(x, y, x + rad, y);
+        ctx.closePath();
+    }
 
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const sp = sparks[i];
-        sp.x += sp.vx;
-        sp.y += sp.vy;
-        sp.life -= dt * 2.6;
-        if (sp.life <= 0) {
-          sparks.splice(i, 1);
-          continue;
+    function drawMapAndRails(w, h) {
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.save();
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        ctx.translate(cx + panX, cy + panY);
+        ctx.scale(zoomScale, zoomScale);
+        ctx.translate(-cx, -cy);
+
+        ctx.strokeStyle = 'rgba(130, 105, 70, 0.34)';
+        ctx.lineWidth = 1.5;
+        roundedRectPath(6, 6, w - 12, h - 12, 16);
+        ctx.stroke();
+
+        for (let gx = 0; gx < gridSize; gx++) {
+            for (let gy = 0; gy < gridSize; gy++) {
+                const cellX = boardOffsetX + gx * baseCellSize;
+                const cellY = boardOffsetY + gy * baseCellSize;
+                if (showGridLines) {
+                    ctx.strokeStyle = 'rgba(122, 98, 66, 0.23)';
+                    ctx.lineWidth = 0.8;
+                    ctx.strokeRect(cellX, cellY, baseCellSize, baseCellSize);
+                } else {
+                    ctx.fillStyle = 'rgba(125, 101, 70, 0.27)';
+                    ctx.beginPath();
+                    ctx.arc(
+                        cellX + baseCellSize * 0.5,
+                        cellY + baseCellSize * 0.5,
+                        Math.max(0.85, baseCellSize * 0.03),
+                        0,
+                        Math.PI * 2
+                    );
+                    ctx.fill();
+                }
+            }
         }
-        ctx.fillStyle = `rgba(255, 195, 45, ${sp.life})`;
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, 3.2 * sp.life, 0, Math.PI * 2);
+
+        for (const train of trains) {
+            if (train.state === 'gone' || !train.railPath) continue;
+            const rp = train.railPath;
+            const startS = Math.max(0, rp.carInitialS[0] - baseCellSize * 0.34);
+            const endS = rp.carInitialS[rp.carInitialS.length - 1] + baseCellSize * 0.34;
+
+            const sleeperStep = baseCellSize * 0.24;
+            const sleeperW = baseCellSize * 0.40;
+            const sleeperH = Math.max(1.2, baseCellSize * 0.048);
+
+            for (let s = startS; s <= endS; s += sleeperStep) {
+                const pose = samplePathAtDistance(rp, s);
+                ctx.save();
+                ctx.translate(pose.x, pose.y);
+                ctx.rotate(pose.angle);
+                ctx.fillStyle = '#7a5b3c';
+                ctx.fillRect(-sleeperH * 0.5, -sleeperW * 0.5, sleeperH, sleeperW);
+                ctx.restore();
+            }
+
+            const railOffset = baseCellSize * 0.125;
+            const stepS = Math.max(2.2, baseCellSize * 0.14);
+
+            for (const side of [-1, 1]) {
+                ctx.beginPath();
+                let started = false;
+                for (let s = startS; s <= endS + stepS * 0.5; s += stepS) {
+                    const clamped = Math.min(endS, s);
+                    const pose = samplePathAtDistance(rp, clamped);
+                    const nx = -Math.sin(pose.angle) * railOffset * side;
+                    const ny = Math.cos(pose.angle) * railOffset * side;
+                    if (!started) {
+                        ctx.moveTo(pose.x + nx, pose.y + ny);
+                        started = true;
+                    } else {
+                        ctx.lineTo(pose.x + nx, pose.y + ny);
+                    }
+                }
+                ctx.strokeStyle = '#58544e';
+                ctx.lineWidth = Math.max(1.0, baseCellSize * 0.026);
+                ctx.lineCap = 'round';
+                ctx.stroke();
+            }
+        }
+    }
+
+    function drawWagon(pose, len, wid, pal, blocked, hinted) {
+        ctx.save();
+        ctx.translate(pose.x, pose.y);
+        ctx.rotate(pose.angle);
+
+        const halfL = len * 0.5;
+        const halfW = wid * 0.5;
+
+        ctx.fillStyle = 'rgba(28, 20, 11, 0.24)';
+        roundedRectPath(-halfL + 0.8, -halfW + 1.2, len, wid, 1.8);
         ctx.fill();
-      }
 
-      ctx.restore();
+        ctx.fillStyle = '#221e1a';
+        for (const wx of [-halfL * 0.56, halfL * 0.56]) {
+            ctx.fillRect(wx - 1.1, -halfW - 0.7, 2.2, wid + 1.4);
+        }
 
-      if (levelData.trains.length === 0 && !levelEnding) {
-        levelEnding = true;
-        const nextLvl = state.level + 1;
-        state.level = nextLvl;
-        saveProgress(state);
-        setTimeout(() => {
-          state.level = nextLvl - 1;
-          openResultModal(true);
-        }, 320);
-      }
+        ctx.fillStyle = blocked ? '#b83232' : (hinted ? '#10b981' : pal.body);
+        roundedRectPath(-halfL, -halfW, len, wid, 1.6);
+        ctx.fill();
+
+        ctx.strokeStyle = hinted ? '#a7f3d0' : pal.brass;
+        ctx.lineWidth = 0.75;
+        roundedRectPath(-halfL + 0.4, -halfW + 0.4, len - 0.8, wid - 0.8, 1.2);
+        ctx.stroke();
+
+        ctx.fillStyle = blocked ? '#d64949' : (hinted ? '#34d399' : pal.roof);
+        ctx.fillRect(-halfL + 1.5, -halfW * 0.46, len - 3.0, wid * 0.46);
+
+        ctx.fillStyle = '#1e1a17';
+        ctx.fillRect(-halfL - 1.1, -halfW * 0.55, 1.1, wid * 0.55);
+        ctx.fillRect(halfL, -halfW * 0.55, 1.1, wid * 0.55);
+
+        ctx.restore();
     }
 
-    ctx.restore();
-    requestAnimationFrame(render);
-  }
+    function drawLocomotive(pose, len, wid, pal, blocked, hinted, moving) {
+        ctx.save();
+        ctx.translate(pose.x, pose.y);
+        ctx.rotate(pose.angle);
 
-  const pointers = new Map();
-  let dragMoved = false;
-  let lastPinchDist = null;
-  let lastPanCenter = null;
+        const halfL = len * 0.5;
+        const halfW = wid * 0.5;
 
-  canvas.addEventListener('pointerdown', (e) => {
-    canvas.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    dragMoved = false;
-    lastPinchDist = null;
-    lastPanCenter = null;
-  });
+        const beamLen = baseCellSize * 0.58;
+        const beamGrad = ctx.createLinearGradient(halfL, 0, halfL + beamLen, 0);
+        beamGrad.addColorStop(0, blocked ? 'rgba(255, 92, 92, 0.42)' : 'rgba(255, 232, 160, 0.42)');
+        beamGrad.addColorStop(1, 'rgba(255, 232, 160, 0)');
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(halfL, -halfW * 0.25);
+        ctx.lineTo(halfL + beamLen, -halfW * 1.05);
+        ctx.lineTo(halfL + beamLen, halfW * 1.05);
+        ctx.lineTo(halfL, halfW * 0.25);
+        ctx.closePath();
+        ctx.fill();
 
-  canvas.addEventListener('pointermove', (e) => {
-    if (!pointers.has(e.pointerId)) return;
-    const prev = pointers.get(e.pointerId);
-    const dx = e.clientX - prev.x;
-    const dy = e.clientY - prev.y;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        ctx.fillStyle = 'rgba(26, 18, 10, 0.28)';
+        roundedRectPath(-halfL + 0.8, -halfW + 1.3, len + 1.0, wid, 1.8);
+        ctx.fill();
 
-    if (pointers.size === 1) {
-      if (Math.hypot(dx, dy) > 4) dragMoved = true;
-      if (dragMoved) {
-        camX += dx;
-        camY += dy;
-      }
-    } else if (pointers.size === 2) {
-      dragMoved = true;
-      const pts = Array.from(pointers.values());
-      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      const center = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+        ctx.fillStyle = '#1c1815';
+        for (const wx of [-halfL * 0.54, 0, halfL * 0.5]) {
+            ctx.fillRect(wx - 1.2, -halfW - 0.8, 2.4, wid + 1.6);
+        }
 
-      if (lastPinchDist !== null && lastPanCenter !== null) {
-        const scaleFactor = dist / lastPinchDist;
-        camZoom = Math.max(0.85, Math.min(5.5, camZoom * scaleFactor));
-        camX += center.x - lastPanCenter.x;
-        camY += center.y - lastPanCenter.y;
-        updateHUD();
-      }
-      lastPinchDist = dist;
-      lastPanCenter = center;
+        ctx.fillStyle = '#292420';
+        ctx.beginPath();
+        ctx.moveTo(halfL - 0.6, -halfW * 0.78);
+        ctx.lineTo(halfL + 3.2, 0);
+        ctx.lineTo(halfL - 0.6, halfW * 0.78);
+        ctx.closePath();
+        ctx.fill();
+
+        const cabLen = len * 0.36;
+        ctx.fillStyle = blocked ? '#b83232' : (hinted ? '#10b981' : pal.body);
+        roundedRectPath(-halfL, -halfW, cabLen, wid, 1.6);
+        ctx.fill();
+
+        ctx.fillStyle = hinted ? '#065f46' : pal.trim;
+        ctx.fillRect(-halfL + 0.8, -halfW + 0.8, cabLen - 1.6, wid - 1.6);
+
+        const boilerX = -halfL + cabLen - 0.6;
+        const boilerLen = len - cabLen + 0.6;
+        const boilerW = wid * 0.76;
+        ctx.fillStyle = blocked ? '#cc3b3b' : (hinted ? '#34d399' : pal.roof);
+        roundedRectPath(boilerX, -boilerW * 0.5, boilerLen, boilerW, 1.8);
+        ctx.fill();
+
+        ctx.fillStyle = hinted ? '#d1fae5' : pal.brass;
+        for (const frac of [0.28, 0.62, 0.88]) {
+            ctx.fillRect(boilerX + boilerLen * frac, -boilerW * 0.5, 1.0, boilerW);
+        }
+
+        const stackLocalX = boilerX + boilerLen * 0.74;
+        ctx.fillStyle = '#1d1916';
+        ctx.beginPath();
+        ctx.arc(stackLocalX, 0, boilerW * 0.26, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = blocked ? '#ff6e6e' : '#fff4c8';
+        ctx.beginPath();
+        ctx.arc(halfL + 1.8, 0, 1.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        if (moving) {
+            return {
+                smokeX: pose.x + Math.cos(pose.angle) * stackLocalX,
+                smokeY: pose.y + Math.sin(pose.angle) * stackLocalX
+            };
+        }
+        return null;
     }
-  });
 
-  canvas.addEventListener('pointerup', (e) => {
-    const wasSingleTap = pointers.size === 1 && !dragMoved;
-    pointers.delete(e.pointerId);
-    lastPinchDist = null;
-    lastPanCenter = null;
+    function drawTrain(train) {
+        if (!train.railPath) return;
 
-    if (wasSingleTap) {
-      const rect = wrap.getBoundingClientRect();
-      const { gx, gy } = screenToBoard(e.clientX - rect.left, e.clientY - rect.top);
-      handleTrainTap(gx, gy);
+        const blocked = train.state === 'blocked';
+        const hinted = train.id === hintedTrainId;
+        const moving = train.state === 'escaping';
+
+        const carWidth = Math.max(4.0, baseCellSize * 0.38);
+        const locoWidth = Math.max(4.6, baseCellSize * 0.42);
+        const unitLen = baseCellSize * 0.76;
+
+        const carCount = train.cells.length;
+        const poses = [];
+
+        for (let i = 0; i < carCount; i++) {
+            const s = train.railPath.carInitialS[i] + train.distanceMoved;
+            poses.push(sampleBogiePose(train.railPath, s, unitLen));
+        }
+
+        ctx.strokeStyle = '#26201a';
+        ctx.lineWidth = Math.max(1.0, baseCellSize * 0.04);
+        for (let i = 0; i < poses.length - 1; i++) {
+            ctx.beginPath();
+            ctx.moveTo(poses[i].x, poses[i].y);
+            ctx.lineTo(poses[i + 1].x, poses[i + 1].y);
+            ctx.stroke();
+        }
+
+        for (let i = 0; i < poses.length - 1; i++) {
+            drawWagon(poses[i], unitLen, carWidth, train.palette, blocked, hinted);
+        }
+
+        const locoPose = poses[poses.length - 1];
+        const smokePos = drawLocomotive(
+            locoPose,
+            unitLen * 1.02,
+            locoWidth,
+            train.palette,
+            blocked,
+            hinted,
+            moving
+        );
+
+        if (smokePos && moving) {
+            train.smokeCounter++;
+            if (train.smokeCounter % 4 === 0) {
+                spawnSmoke(smokePos.smokeX, smokePos.smokeY);
+            }
+        }
     }
-  });
 
-  canvas.addEventListener('pointercancel', (e) => {
-    pointers.delete(e.pointerId);
-    lastPinchDist = null;
-    lastPanCenter = null;
-  });
+    function updateParticles() {
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.alpha -= p.decay;
 
-  canvas.addEventListener('wheel', (e) => {
-    e.preventDefault();
-    const factor = e.deltaY < 0 ? 1.12 : 0.89;
-    camZoom = Math.max(0.85, Math.min(5.5, camZoom * factor));
-    updateHUD();
-  }, { passive: false });
+            if (p.alpha <= 0) {
+                particles.splice(i, 1);
+                continue;
+            }
 
-  document.getElementById('play-btn').addEventListener('click', () => {
-    getAudio();
-    document.getElementById('menu-screen').classList.add('hidden');
-    startLevel(state.level);
-  });
-
-  document.getElementById('back-menu-btn').addEventListener('click', () => {
-    document.getElementById('menu-screen').classList.remove('hidden');
-    applyLanguage();
-    requestAnimationFrame(drawHeroMenu);
-  });
-
-  document.getElementById('restart-btn').addEventListener('click', () => {
-    startLevel(state.level);
-  });
-
-  document.getElementById('grid-btn').addEventListener('click', () => {
-    state.grid = !state.grid;
-    saveProgress(state);
-  });
-
-  document.getElementById('zoom-reset-btn').addEventListener('click', resetCamera);
-
-  document.getElementById('hint-btn').addEventListener('click', () => {
-    if (!levelData || levelEnding) return;
-    if (state.hints <= 0) {
-      showToast(t('noHintsToast'));
-      return;
+            if (p.kind === 'smoke') {
+                p.radius += 0.1;
+                ctx.fillStyle = `rgba(90, 82, 72, ${p.alpha * 0.35})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (p.kind === 'spark') {
+                p.vy += 0.11;
+                ctx.fillStyle = `rgba(255, 192, 56, ${p.alpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius * p.alpha, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
     }
-    const occ = new Set();
-    for (const tr of levelData.trains) {
-      if (!tr.departing) {
-        for (const c of tr.cells) occ.add(`${c.x},${c.y}`);
-      }
+
+    function mainLoop() {
+        if (activeScreen === 'menu') {
+            drawHeroScene();
+        } else {
+            const boardW = canvas.clientWidth || 360;
+            const boardH = canvas.clientHeight || 360;
+
+            if (safeguardCheckPending) {
+                safeguardCheckPending = false;
+                enforceRuntimeSolvabilitySafeguard();
+            }
+
+            drawMapAndRails(boardW, boardH);
+
+            const maxSpeed = baseCellSize * 0.135;
+            const accel = baseCellSize * 0.0046;
+            let remaining = 0;
+
+            for (const train of trains) {
+                if (train.state === 'gone') continue;
+                remaining++;
+
+                if (train.state === 'escaping') {
+                    train.speed = Math.min(maxSpeed, train.speed + accel);
+                    train.distanceMoved += train.speed;
+
+                    const tailS = train.railPath.carInitialS[0] + train.distanceMoved;
+                    const exitThreshold = train.railPath.carInitialS[train.railPath.carInitialS.length - 1]
+                        + Math.max(boardW, boardH) * 1.25;
+
+                    if (tailS > exitThreshold) {
+                        train.state = 'gone';
+                        safeguardCheckPending = true;
+                        updateHeaderUI();
+                        continue;
+                    }
+                } else if (train.state === 'blocked') {
+                    train.bounceTimer += 0.11;
+                    train.distanceMoved = Math.sin(train.bounceTimer * Math.PI) * (baseCellSize * 0.2);
+                    if (train.bounceTimer >= 1) {
+                        train.distanceMoved = 0;
+                        train.state = 'idle';
+                    }
+                }
+
+                drawTrain(train);
+            }
+
+            updateParticles();
+            ctx.restore();
+
+            if (remaining === 0 && !isRoundOver && trains.length > 0) {
+                isRoundOver = true;
+                const completedHardcore = isHardcoreLevel(currentLevel);
+                playVictoryChime();
+                triggerHaptic([25, 40, 25]);
+                setTimeout(() => {
+                    showModal(
+                        true,
+                        completedHardcore ? '🔥🏆🔥' : '🏆',
+                        completedHardcore ? t('winHardcoreTitle', currentLevel) : t('winNormalTitle', currentLevel),
+                        completedHardcore ? t('winHardcoreDesc') : t('winNormalDesc'),
+                        t('nextLevelBtn')
+                    );
+                }, 320);
+            }
+        }
+
+        requestAnimationFrame(mainLoop);
     }
-    const freeTrain = levelData.trains.find((tr) => !tr.departing && !tr.hinted && canTrainExit(tr, occ, levelData.size));
-    if (freeTrain) {
-      freeTrain.hinted = true;
-      state.hints = Math.max(0, state.hints - 1);
-      saveProgress(state);
-      updateHUD();
-      showToast(t('hintShownToast'));
-    }
-  });
 
-  const settingsModal = document.getElementById('settings-modal');
-  document.getElementById('menu-settings-btn').addEventListener('click', () => settingsModal.classList.add('open'));
-  document.getElementById('game-settings-btn').addEventListener('click', () => settingsModal.classList.add('open'));
-  document.getElementById('close-settings-btn').addEventListener('click', () => settingsModal.classList.remove('open'));
+    window.addEventListener('resize', () => {
+        resizeHeroCanvas();
+        if (activeScreen === 'game') resizeCanvas();
+    });
 
-  document.getElementById('toggle-sound').addEventListener('click', () => {
-    state.sound = !state.sound;
-    saveProgress(state);
-    applyLanguage();
-  });
-
-  document.getElementById('toggle-haptic').addEventListener('click', () => {
-    state.haptic = !state.haptic;
-    saveProgress(state);
-    applyLanguage();
-    if (state.haptic) triggerHaptic(25);
-  });
-
-  document.getElementById('lang-tr').addEventListener('click', () => {
-    state.lang = 'tr';
-    saveProgress(state);
-    applyLanguage();
-  });
-
-  document.getElementById('lang-en').addEventListener('click', () => {
-    state.lang = 'en';
-    saveProgress(state);
-    applyLanguage();
-  });
-
-  document.getElementById('result-menu-btn').addEventListener('click', () => {
-    document.getElementById('result-modal').classList.remove('open');
-    document.getElementById('menu-screen').classList.remove('hidden');
-    applyLanguage();
-    requestAnimationFrame(drawHeroMenu);
-  });
-
-  applyLanguage();
-  updateHUD();
-  requestAnimationFrame(drawHeroMenu);
-  requestAnimationFrame(render);
+    syncSettingsUI();
+    applyLanguageUI();
+    updateHintBadgeUI();
+    resizeHeroCanvas();
+    requestAnimationFrame(() => {
+        resizeHeroCanvas();
+        mainLoop();
+    });
 })();
 </script>
 </body>
