@@ -222,6 +222,208 @@
             border-color: #e0b24c;
         }
 
+        .menu-secondary-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .score-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            border-radius: 14px;
+            background: rgba(233, 220, 196, 0.96);
+            border: 1.5px solid #c89b3c;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #2c2219;
+            box-shadow: 0 3px 10px rgba(48, 35, 19, 0.1);
+            white-space: nowrap;
+        }
+
+        .leaderboard-btn {
+            flex: 1;
+            padding: 10px 14px;
+            border-radius: 14px;
+            border: 1.5px solid #b38a32;
+            background: linear-gradient(180deg, #f3e2b3 0%, #dfc073 100%);
+            box-shadow: 0 4px 12px rgba(96, 68, 22, 0.2), inset 0 1px 0 rgba(255, 250, 230, 0.85);
+            color: #2c2219;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .leaderboard-btn:active {
+            transform: scale(0.96);
+        }
+
+        .profile-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(252, 247, 237, 0.96);
+            border: 1.5px solid #b39a74;
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #2c2219;
+            cursor: pointer;
+            max-width: 135px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(48, 35, 19, 0.08);
+            transition: transform 0.12s ease;
+        }
+
+        .profile-pill:active {
+            transform: scale(0.95);
+        }
+
+        .menu-top-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .game-score-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #e9dcc4;
+            border: 1px solid #c89b3c;
+            border-radius: 999px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #2c2219;
+        }
+
+        .username-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 13px;
+            border: 1.5px solid #b39a74;
+            background: #fcf7ed;
+            color: #2c2219;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            margin-bottom: 14px;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        .username-input:focus {
+            border-color: #2e5240;
+            box-shadow: 0 0 0 3px rgba(46, 82, 64, 0.18);
+        }
+
+        .modal-score-box {
+            background: #e9dcc4;
+            border: 1.5px solid #c89b3c;
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin: 0 0 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #2c2219;
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .modal-score-box.visible {
+            display: flex;
+        }
+
+        .modal-score-earned {
+            font-size: 16px;
+            font-weight: 800;
+            color: #264335;
+        }
+
+        .modal-score-penalty {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #8b2222;
+        }
+
+        .lb-list {
+            width: 100%;
+            max-height: 290px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin: 10px 0 16px;
+            padding-right: 2px;
+        }
+
+        .lb-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #e9dcc4;
+            border: 1px solid #c6b08c;
+            border-radius: 12px;
+            padding: 8px 11px;
+            font-size: 13px;
+            color: #2c2219;
+        }
+
+        .lb-row.lb-me {
+            background: linear-gradient(90deg, #d7e6dc 0%, #e9dcc4 100%);
+            border: 1.8px solid #264335;
+            box-shadow: 0 2px 8px rgba(38, 67, 53, 0.18);
+        }
+
+        .lb-rank {
+            width: 28px;
+            font-weight: 900;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .lb-info {
+            flex: 1;
+            min-width: 0;
+            text-align: left;
+            padding: 0 8px;
+        }
+
+        .lb-name {
+            font-weight: 800;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .lb-lvl {
+            font-size: 11px;
+            font-weight: 600;
+            color: #6c553b;
+        }
+
+        .lb-score {
+            font-weight: 900;
+            color: #264335;
+            white-space: nowrap;
+        }
         /* ================= OYUN İÇİ EKRAN ================= */
         #game-screen {
             z-index: 5;
@@ -243,6 +445,13 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 8px;
+        }
+
+        .game-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 7px;
         }
 
         .mini-nav-btn {
@@ -351,36 +560,49 @@
             filter: grayscale(100%);
         }
 
+        /* ================= TAM EKRAN ÇERÇEVESİZ VE ŞEFFAFLAŞAN OYUN ALANI ================= */
         #canvas-wrapper {
             position: relative;
             width: 100%;
-            max-width: 480px;
+            max-width: 100%;
             flex: 1;
             min-height: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 6px 12px;
+            padding: 0;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                black 6%,
+                black 94%,
+                transparent 100%
+            );
+            mask-image: linear-gradient(
+                to bottom,
+                transparent 0%,
+                black 6%,
+                black 94%,
+                transparent 100%
+            );
         }
 
         #gameCanvas {
             display: block;
-            border-radius: 22px;
-            background: #e9dcc4;
-            border: 2px solid #c2ad8c;
-            box-shadow:
-                0 12px 26px rgba(45, 33, 18, 0.14),
-                inset 0 0 28px rgba(136, 111, 76, 0.16);
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             touch-action: none;
             cursor: grab;
-            transition: border-color 0.25s ease;
         }
 
         #gameCanvas.hardcore-board {
-            border-color: #9e2a2b;
-            box-shadow:
-                0 12px 28px rgba(102, 24, 24, 0.22),
-                inset 0 0 32px rgba(125, 42, 42, 0.15);
+            border: none;
+            box-shadow: none;
         }
 
         #gameCanvas:active {
@@ -389,8 +611,8 @@
 
         #zoom-reset-btn {
             position: absolute;
-            right: 22px;
-            bottom: 16px;
+            right: 16px;
+            bottom: 18px;
             display: none;
             align-items: center;
             gap: 4px;
@@ -481,6 +703,18 @@
             background: linear-gradient(180deg, #decfae 0%, #c8b28e 100%);
             border-color: #886e4c;
             box-shadow: inset 0 2px 5px rgba(54, 41, 25, 0.22);
+        }
+
+        .ctrl-btn.remove-mode-active {
+            background: linear-gradient(180deg, #fde68a 0%, #d97706 100%);
+            border-color: #78350f;
+            box-shadow: 0 0 18px rgba(217, 119, 6, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            animation: jokerPulse 1.1s infinite ease-in-out;
+        }
+
+        @keyframes jokerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
         }
 
         .ctrl-btn.depleted {
@@ -675,7 +909,7 @@
         .switch-btn.on::after {
             transform: translateX(24px);
         }
-    
+
         /* ================= MARATON APP DEVELOPMENT & TRAIN ESCAPE AÇILIŞ EKRANI ================= */
         #intro-splash {
             position: fixed;
@@ -792,7 +1026,6 @@
             color: rgba(255, 255, 255, 0.45);
             text-transform: uppercase;
         }
-
     </style>
 </head>
 <body>
@@ -828,11 +1061,10 @@
         <div class="splash-skip" id="splash-skip">Geçmek için dokun</div>
     </div>
 
-
     <!-- ================= ANA MENÜ EKRANI ================= -->
     <section class="screen" id="menu-screen">
         <div class="menu-top-bar">
-            <div class="vintage-crest" id="menu-crest">🚂 Demiryolu Bulmacası</div>
+            <button class="profile-pill" id="btn-profile" type="button" title="Profil / Kullanıcı Adı">👤 Oyuncu</button>
             <button class="icon-circle-btn" id="btn-menu-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="3"></circle>
@@ -855,6 +1087,10 @@
                 <span class="play-btn-main" id="play-btn-text">OYNA</span>
                 <span class="play-btn-sub" id="play-level-label">Seviye 1</span>
             </button>
+            <div class="menu-secondary-row">
+                <div class="score-pill" id="menu-score-pill">🏆 0</div>
+                <button class="leaderboard-btn" id="btn-leaderboard" type="button">🏅 Şampiyonluk Tablosu</button>
+            </div>
         </div>
     </section>
 
@@ -864,12 +1100,15 @@
             <div class="game-nav-bar">
                 <button class="mini-nav-btn" id="btn-back-menu" type="button" title="Ana Menü" aria-label="Ana Menü">‹</button>
                 <h2 class="game-title" id="game-header-title">TRAIN ESCAPE</h2>
-                <button class="mini-nav-btn" id="btn-game-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                    </svg>
-                </button>
+                <div class="game-nav-right">
+                    <span class="game-score-row" id="game-score-badge">🏆 0</span>
+                    <button class="mini-nav-btn" id="btn-game-settings" type="button" title="Ayarlar" aria-label="Ayarlar">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                    </button>
+                </div>
             </div>
             <div class="status-row" id="status-row">
                 <div class="badge" id="train-count">🚂 0</div>
@@ -904,7 +1143,14 @@
                 </svg>
                 <span class="hint-counter-badge" id="hint-count-badge">×3</span>
             </button>
-            <button class="ctrl-btn" id="btn-grid" type="button" title="Izgara Çizgilerini Aç/Kapat" aria-label="Izgara">#</button>
+            <button class="ctrl-btn" id="btn-remove-joker" type="button" title="Treni Kaldır Jokeri" aria-label="Treni Kaldır Jokeri">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#2c2219" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 19V5" />
+                    <path d="M5 12l7-7 7 7" />
+                    <path d="M5 19h14" />
+                </svg>
+                <span class="hint-counter-badge" id="remove-joker-badge">×2</span>
+            </button>
         </footer>
     </section>
 
@@ -929,6 +1175,10 @@
                     <span class="setting-label" id="label-haptic">📳 Titreşim</span>
                     <button class="switch-btn on" id="toggle-haptic" type="button" role="switch" aria-checked="true"></button>
                 </div>
+                <div class="setting-row">
+                    <span class="setting-label" id="label-grid">＃ Kareli Izgara</span>
+                    <button class="switch-btn" id="toggle-grid" type="button" role="switch" aria-checked="false"></button>
+                </div>
             </div>
             <button class="modal-btn" id="btn-close-settings" type="button">Tamam</button>
         </div>
@@ -940,31 +1190,46 @@
             <div class="modal-icon" id="modal-icon">🚂</div>
             <h2 class="modal-title" id="modal-title">Seviye Tamamlandı!</h2>
             <p class="modal-desc" id="modal-desc">Tüm trenler güvenli şekilde raydan çıktı.</p>
+            <div class="modal-score-box" id="modal-score-box">
+                <span class="modal-score-earned" id="modal-score-earned">+10 Puan</span>
+                <span class="modal-score-penalty" id="modal-score-penalty" style="display:none;"></span>
+                <span id="modal-score-total">Toplam Puan: 0</span>
+            </div>
             <button class="modal-btn" id="modal-action-btn" type="button">Sonraki Seviye</button>
         </div>
     </div>
 
+    <!-- ================= KULLANICI ADI MODALI ================= -->
+    <div class="modal-overlay" id="username-modal">
+        <div class="modal-card">
+            <div class="modal-icon">🎫</div>
+            <h2 class="modal-title" id="username-modal-title">Kullanıcı Adı Gir</h2>
+            <p class="modal-desc" id="username-modal-desc">İlerlemen ve puanların bu kullanıcı adına kaydedilir.</p>
+            <input type="text" id="username-input" class="username-input" maxlength="16" placeholder="Örn: DemirKaptan" autocomplete="off" />
+            <button class="modal-btn" id="btn-save-username" type="button">Kaydet ve Başla</button>
+        </div>
+    </div>
+
+    <!-- ================= ŞAMPİYONLUK TABLOSU (LEADERBOARD) MODALI ================= -->
+    <div class="modal-overlay" id="leaderboard-modal">
+        <div class="modal-card">
+            <div class="modal-icon">🏆</div>
+            <h2 class="modal-title" id="lb-modal-title">Şampiyonluk Tablosu</h2>
+            <div class="lb-list" id="lb-list"></div>
+            <button class="modal-btn" id="btn-close-lb" type="button">Kapat</button>
+        </div>
+    </div>
+
 <script>
-
-    function closeIntroSplash() {
-        const splash = document.getElementById('intro-splash');
-        if (splash && !splash.classList.contains('hidden')) {
-            splash.classList.add('hidden');
-            setTimeout(() => splash.remove(), 650);
-        }
-    }
-    window.addEventListener('DOMContentLoaded', () => {
-        setTimeout(closeIntroSplash, 4700);
-    });
-
 (() => {
     /**
      * Sürüm korumalı kayıt anahtarı (train_escape_save_v1):
      * Google Play üzerinden gelecek güncellemelerde oyuncuların seviyesi,
-     * kalan global ×3 ipucu hakkı ve ses/titreşim/dil ayarları korunur.
+     * puanı, kullanıcı adı, kalan global ×3 ipucu hakkı ve ayarları korunur.
      */
     const GAME_BRAND_TITLE = 'Train Escape';
     const SAVE_KEY = 'train_escape_save_v1';
+    const LEADERBOARD_KEY = 'train_escape_leaderboard_v1';
     const LEGACY_SAVE_KEYS = ['tren_kacisi_persistent_save_v1'];
     const LEGACY_LEVEL_KEYS = ['tren_kacisi_progress_level_v6', 'tren_kacisi_progress_level_v5', 'tren_kacisi_progress_level'];
     const LEGACY_SETTINGS_KEYS = ['tren_kacisi_settings_v2', 'tren_kacisi_settings'];
@@ -973,7 +1238,6 @@
     const I18N = {
         tr: {
             docTitle: GAME_BRAND_TITLE,
-            crest: '🚂 Demiryolu Bulmacası',
             menuTitle: 'TRAIN ESCAPE',
             menuSubtitle: 'İstasyon Hatlarını Çöz',
             splashSub: 'Rayları Aç • Treni Kurtar',
@@ -989,11 +1253,15 @@
             labelLang: '🌐 Dil / Language',
             labelSound: '🔊 Ses Efektleri',
             labelHaptic: '📳 Titreşim',
+            labelGrid: '＃ Kareli Izgara',
             doneBtn: 'Tamam',
             toastHardcore: (g, t) => `🔥 HARDCORE İSTASYON (${g}×${g} • ${t} Tren)`,
             toastSwitchFixed: 'Hat açıldı: Makaslar yeniden düzenlendi',
             toastEmergencySwitch: 'Acil çıkış hattı açıldı',
             toastNoHints: 'İpucu hakkın kalmadı (×0)',
+            toastNoRemoveJokers: 'Kaldırma jokeri kalmadı (×0)',
+            toastRemoveModeOn: 'Kaldırılacak trene dokun',
+            toastRemoveModeOff: 'Kaldırma modu iptal edildi',
             gameOverTitle: 'Canlar Tükendi!',
             gameOverDesc: 'Trenler birbirine çarptı. Yeni denemede çıkış sırasını dikkatle planla!',
             retryBtn: 'Tekrar Oyna',
@@ -1002,16 +1270,29 @@
             winNormalTitle: (lvl) => `${lvl}. Seviye Tamamlandı!`,
             winNormalDesc: 'Tüm trenler virajları güvenle dönerek istasyondan çıktı.',
             nextLevelBtn: 'Sonraki Seviye',
+            leaderboardBtn: '🏅 Şampiyonluk Tablosu',
+            lbTitle: 'Şampiyonluk Tablosu',
+            lbClose: 'Kapat',
+            lbLevelShort: (lvl) => `Sv. ${lvl}`,
+            lbPointsShort: (pts) => `${pts} Puan`,
+            usernameTitle: 'Kullanıcı Adı Gir',
+            usernameDesc: 'İlerlemen ve puanların bu kullanıcı adına kaydedilir.',
+            usernamePlaceholder: 'Örn: DemirKaptan',
+            usernameSaveBtn: 'Kaydet ve Başla',
+            defaultPlayerName: 'Oyuncu',
+            pointsEarned: (pts) => `+${pts} Puan`,
+            pointsPenalty: (retries, loss) => `(${retries} tekrar: -${loss} puan)`,
+            totalScoreText: (pts) => `Toplam Puan: ${pts}`,
+            titleProfile: 'Profil / Kullanıcı Adı',
             titleRestart: 'Seviyeyi Yeniden Başlat',
             titleHint: 'Çıkabilecek Treni Göster',
-            titleGrid: 'Izgara Çizgilerini Aç/Kapat',
+            titleRemoveJoker: 'Treni Kaldır Jokeri',
             titleZoomReset: 'Yakınlaştırmayı Sıfırla',
             titleMenu: 'Ana Menü',
             titleSettings: 'Ayarlar'
         },
         en: {
             docTitle: GAME_BRAND_TITLE,
-            crest: '🚂 Railway Puzzle',
             menuTitle: 'TRAIN ESCAPE',
             menuSubtitle: 'Clear the Station Tracks',
             splashSub: 'Open the Tracks • Free the Train',
@@ -1027,11 +1308,15 @@
             labelLang: '🌐 Language / Dil',
             labelSound: '🔊 Sound Effects',
             labelHaptic: '📳 Vibration',
+            labelGrid: '＃ Grid Lines',
             doneBtn: 'Done',
             toastHardcore: (g, t) => `🔥 HARDCORE YARD (${g}×${g} • ${t} Trains)`,
             toastSwitchFixed: 'Track cleared: Switches realigned',
             toastEmergencySwitch: 'Emergency exit route opened',
             toastNoHints: 'No hints remaining (×0)',
+            toastNoRemoveJokers: 'No lift jokers remaining (×0)',
+            toastRemoveModeOn: 'Tap a train to lift away',
+            toastRemoveModeOff: 'Lift mode canceled',
             gameOverTitle: 'Out of Hearts!',
             gameOverDesc: 'Trains collided on the tracks. Plan the departure order carefully on your next run!',
             retryBtn: 'Play Again',
@@ -1040,26 +1325,54 @@
             winNormalTitle: (lvl) => `Level ${lvl} Completed!`,
             winNormalDesc: 'All trains rounded the curves safely and exited the station.',
             nextLevelBtn: 'Next Level',
+            leaderboardBtn: '🏅 Leaderboard',
+            lbTitle: 'Leaderboard',
+            lbClose: 'Close',
+            lbLevelShort: (lvl) => `Lv. ${lvl}`,
+            lbPointsShort: (pts) => `${pts} pts`,
+            usernameTitle: 'Enter Username',
+            usernameDesc: 'Your progress and points are saved under this username.',
+            usernamePlaceholder: 'e.g. IronCaptain',
+            usernameSaveBtn: 'Save & Start',
+            defaultPlayerName: 'Player',
+            pointsEarned: (pts) => `+${pts} Points`,
+            pointsPenalty: (retries, loss) => `(${retries} retries: -${loss} pts)`,
+            totalScoreText: (pts) => `Total Score: ${pts}`,
+            titleProfile: 'Profile / Username',
             titleRestart: 'Restart Level',
             titleHint: 'Highlight Movable Train',
-            titleGrid: 'Toggle Grid Lines',
+            titleRemoveJoker: 'Lift Train Joker',
             titleZoomReset: 'Reset Zoom',
             titleMenu: 'Main Menu',
             titleSettings: 'Settings'
         }
     };
 
+    const SEED_RIVALS = [
+        { username: 'DemirKaptan', level: 34, score: 385, isRival: true },
+        { username: 'RayUstası', level: 28, score: 312, isRival: true },
+        { username: 'AnadoluExpress', level: 22, score: 245, isRival: true },
+        { username: 'BuharŞefi', level: 17, score: 184, isRival: true },
+        { username: 'MakasçıAli', level: 12, score: 126, isRival: true },
+        { username: 'LokomotifEfe', level: 8, score: 78, isRival: true },
+        { username: 'VagonAvcısı', level: 5, score: 48, isRival: true }
+    ];
+
     function loadPersistentState() {
         const fallback = {
             schemaVersion: 1,
             level: 1,
             hints: 3,
+            removeJokers: 2,
+            gridLines: false,
+            score: 0,
+            levelRetries: 0,
+            username: '',
             lang: 'tr',
             sound: true,
             haptic: true
         };
 
-        // Önce mevcut SAVE_KEY, yoksa önceki sürüm SAVE_KEY kontrolü
         for (const key of [SAVE_KEY, ...LEGACY_SAVE_KEYS]) {
             try {
                 const raw = localStorage.getItem(key);
@@ -1068,10 +1381,18 @@
                     if (parsed && typeof parsed === 'object') {
                         const lvl = parseInt(parsed.level, 10);
                         const hnts = parseInt(parsed.hints, 10);
+                        const rmj = parseInt(parsed.removeJokers, 10);
+                        const scr = parseInt(parsed.score, 10);
+                        const rtr = parseInt(parsed.levelRetries, 10);
                         const loaded = {
                             schemaVersion: 1,
                             level: (!isNaN(lvl) && lvl >= 1) ? lvl : 1,
                             hints: (!isNaN(hnts) && hnts >= 0) ? hnts : 3,
+                            removeJokers: (!isNaN(rmj) && rmj >= 0) ? rmj : 2,
+                            gridLines: typeof parsed.gridLines === 'boolean' ? parsed.gridLines : false,
+                            score: (!isNaN(scr) && scr >= 0) ? scr : 0,
+                            levelRetries: (!isNaN(rtr) && rtr >= 0) ? rtr : 0,
+                            username: typeof parsed.username === 'string' ? parsed.username.trim().slice(0, 16) : '',
                             lang: parsed.lang === 'en' ? 'en' : 'tr',
                             sound: typeof parsed.sound === 'boolean' ? parsed.sound : true,
                             haptic: typeof parsed.haptic === 'boolean' ? parsed.haptic : true
@@ -1083,7 +1404,6 @@
             } catch (_) {}
         }
 
-        // Daha eski bağımsız anahtarlardan veri taşıma (migration)
         let migratedLevel = fallback.level;
         for (const k of LEGACY_LEVEL_KEYS) {
             try {
@@ -1118,6 +1438,11 @@
             schemaVersion: 1,
             level: migratedLevel,
             hints: migratedHints,
+            removeJokers: 2,
+            gridLines: false,
+            score: 0,
+            levelRetries: 0,
+            username: '',
             lang: (navigator.language && navigator.language.toLowerCase().startsWith('en')) ? 'en' : 'tr',
             sound: migratedSound,
             haptic: migratedHaptic
@@ -1133,6 +1458,11 @@
                 schemaVersion: 1,
                 level: Math.max(1, stateObj.level),
                 hints: Math.max(0, stateObj.hints),
+                removeJokers: Math.max(0, stateObj.removeJokers),
+                gridLines: Boolean(stateObj.gridLines),
+                score: Math.max(0, stateObj.score || 0),
+                levelRetries: Math.max(0, stateObj.levelRetries || 0),
+                username: (stateObj.username || '').trim().slice(0, 16),
                 lang: stateObj.lang === 'en' ? 'en' : 'tr',
                 sound: Boolean(stateObj.sound),
                 haptic: Boolean(stateObj.haptic)
@@ -1140,13 +1470,75 @@
         } catch (_) {}
     }
 
+    function loadLeaderboard() {
+        try {
+            const raw = localStorage.getItem(LEADERBOARD_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    return parsed;
+                }
+            }
+        } catch (_) {}
+        const seeded = SEED_RIVALS.map(r => ({ ...r }));
+        try {
+            localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(seeded));
+        } catch (_) {}
+        return seeded;
+    }
+
+    function syncPlayerInLeaderboard() {
+        const list = loadLeaderboard();
+        const playerName = (saveState.username || '').trim() || t('defaultPlayerName');
+        const existingIdx = list.findIndex(item => !item.isRival);
+        const entry = {
+            username: playerName,
+            level: Math.max(1, currentLevel),
+            score: Math.max(0, totalScore),
+            isRival: false
+        };
+        if (existingIdx >= 0) {
+            list[existingIdx] = entry;
+        } else {
+            list.push(entry);
+        }
+        try {
+            localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(list));
+        } catch (_) {}
+        return list;
+    }
+
     const saveState = loadPersistentState();
+    let totalScore = saveState.score;
+    let levelRetries = saveState.levelRetries;
+    let lastLevelReward = 0;
 
     function persistNow() {
         saveState.level = Math.max(1, currentLevel);
         saveState.hints = Math.max(0, globalHints);
+        saveState.removeJokers = Math.max(0, removeJokers);
+        saveState.gridLines = Boolean(showGridLines);
+        saveState.score = Math.max(0, totalScore);
+        saveState.levelRetries = Math.max(0, levelRetries);
         writePersistentState(saveState);
+        syncPlayerInLeaderboard();
     }
+
+    /**
+     * İleride reklam (Rewarded Ad) eklendiğinde çağrılacak hazır kanca fonksiyon.
+     * Oyuncu seviye sonunda "Reklam İzle (2× Puan)" dediğinde son kazanılan puanı 2 ile çarpar.
+     */
+    function multiplyLastLevelRewardBy2() {
+        if (lastLevelReward <= 0) return totalScore;
+        totalScore += lastLevelReward;
+        lastLevelReward *= 2;
+        persistNow();
+        updateScoreUI();
+        modalScoreEarnedEl.textContent = t('pointsEarned', lastLevelReward);
+        modalScoreTotalEl.textContent = t('totalScoreText', totalScore);
+        return totalScore;
+    }
+    window.multiplyLastLevelRewardBy2 = multiplyLastLevelRewardBy2;
 
     function t(key, ...args) {
         const dict = I18N[saveState.lang] || I18N.tr;
@@ -1154,9 +1546,6 @@
         return typeof val === 'function' ? val(...args) : val;
     }
 
-    /**
-     * Seviye 10'dan başlayarak her 5 seviyede bir (10, 15, 20, 25...) HARDCORE seviye!
-     */
     function isHardcoreLevel(levelNum) {
         return levelNum >= 10 && levelNum % 5 === 0;
     }
@@ -1305,6 +1694,25 @@
             osc.start(t);
             osc.stop(t + 0.44);
         });
+    }
+
+    function playLiftSound() {
+        const ctxA = ensureAudioContext();
+        if (!ctxA) return;
+        const now = ctxA.currentTime;
+
+        const osc = ctxA.createOscillator();
+        const gain = ctxA.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.34);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.15, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.connect(gain);
+        gain.connect(ctxA.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
     }
 
     function triggerHaptic(pattern) {
@@ -1586,6 +1994,8 @@
 
     let currentLevel = saveState.level;
     let globalHints = saveState.hints;
+    let removeJokers = saveState.removeJokers;
+    let removeModeActive = false;
 
     let activeScreen = 'menu';
     let gridSize = 5;
@@ -1595,7 +2005,7 @@
     let hearts = 3;
     let trains = [];
     let particles = [];
-    let showGridLines = false;
+    let showGridLines = Boolean(saveState.gridLines);
     let hintedTrainId = null;
     let isRoundOver = false;
     let modalIsWin = false;
@@ -1603,7 +2013,7 @@
     let toastTimeout = null;
 
     let zoomScale = 1;
-    const MIN_ZOOM = 0.85;
+    const MIN_ZOOM = 0.55;
     const MAX_ZOOM = 5.5;
     let panX = 0;
     let panY = 0;
@@ -1619,7 +2029,6 @@
     // UI Elemanları
     const menuScreen = document.getElementById('menu-screen');
     const gameScreen = document.getElementById('game-screen');
-    const menuCrestEl = document.getElementById('menu-crest');
     const menuTitleEl = document.getElementById('menu-title');
     const menuSubtitleEl = document.getElementById('menu-subtitle');
     const playBtn = document.getElementById('btn-play');
@@ -1639,26 +2048,48 @@
     const btnRestart = document.getElementById('btn-restart');
     const btnHint = document.getElementById('btn-hint');
     const hintCountBadge = document.getElementById('hint-count-badge');
-    const btnGrid = document.getElementById('btn-grid');
+    const btnRemoveJoker = document.getElementById('btn-remove-joker');
+    const removeJokerBadge = document.getElementById('remove-joker-badge');
     const zoomResetBtn = document.getElementById('zoom-reset-btn');
     const safeguardToast = document.getElementById('safeguard-toast');
+
+    const btnProfile = document.getElementById('btn-profile');
+    const menuScorePill = document.getElementById('menu-score-pill');
+    const gameScoreBadge = document.getElementById('game-score-badge');
+    const btnLeaderboard = document.getElementById('btn-leaderboard');
+    const modalScoreBox = document.getElementById('modal-score-box');
+    const modalScoreEarnedEl = document.getElementById('modal-score-earned');
+    const modalScorePenaltyEl = document.getElementById('modal-score-penalty');
+    const modalScoreTotalEl = document.getElementById('modal-score-total');
+
+    const usernameModal = document.getElementById('username-modal');
+    const usernameModalTitle = document.getElementById('username-modal-title');
+    const usernameModalDesc = document.getElementById('username-modal-desc');
+    const usernameInput = document.getElementById('username-input');
+    const btnSaveUsername = document.getElementById('btn-save-username');
+
+    const leaderboardModal = document.getElementById('leaderboard-modal');
+    const lbModalTitle = document.getElementById('lb-modal-title');
+    const lbListEl = document.getElementById('lb-list');
+    const btnCloseLb = document.getElementById('btn-close-lb');
 
     const settingsModal = document.getElementById('settings-modal');
     const settingsTitleEl = document.getElementById('settings-title');
     const labelLangEl = document.getElementById('label-lang');
     const labelSoundEl = document.getElementById('label-sound');
     const labelHapticEl = document.getElementById('label-haptic');
+    const labelGridEl = document.getElementById('label-grid');
     const btnCloseSettings = document.getElementById('btn-close-settings');
     const langTrBtn = document.getElementById('lang-tr');
     const langEnBtn = document.getElementById('lang-en');
     const toggleSoundBtn = document.getElementById('toggle-sound');
     const toggleHapticBtn = document.getElementById('toggle-haptic');
+    const toggleGridBtn = document.getElementById('toggle-grid');
 
     function applyLanguageUI() {
         document.documentElement.lang = saveState.lang;
         document.title = t('docTitle');
 
-        menuCrestEl.textContent = t('crest');
         menuTitleEl.textContent = t('menuTitle');
         menuSubtitleEl.textContent = t('menuSubtitle');
         const spSub = document.getElementById('splash-sub');
@@ -1667,11 +2098,20 @@
         if (spSkip) spSkip.textContent = t('splashSkip');
         playBtnTextEl.textContent = t('playBtn');
         gameHeaderTitleEl.textContent = t('menuTitle');
+        btnLeaderboard.textContent = t('leaderboardBtn');
+        lbModalTitle.textContent = t('lbTitle');
+        btnCloseLb.textContent = t('lbClose');
+        usernameModalTitle.textContent = t('usernameTitle');
+        usernameModalDesc.textContent = t('usernameDesc');
+        usernameInput.placeholder = t('usernamePlaceholder');
+        btnSaveUsername.textContent = t('usernameSaveBtn');
+        btnProfile.title = t('titleProfile');
 
         settingsTitleEl.textContent = t('settingsTitle');
         labelLangEl.textContent = t('labelLang');
         labelSoundEl.textContent = t('labelSound');
         labelHapticEl.textContent = t('labelHaptic');
+        labelGridEl.textContent = t('labelGrid');
         btnCloseSettings.textContent = t('doneBtn');
 
         langTrBtn.classList.toggle('active', saveState.lang === 'tr');
@@ -1681,8 +2121,8 @@
         btnRestart.setAttribute('aria-label', t('titleRestart'));
         btnHint.title = t('titleHint');
         btnHint.setAttribute('aria-label', t('titleHint'));
-        btnGrid.title = t('titleGrid');
-        btnGrid.setAttribute('aria-label', t('titleGrid'));
+        btnRemoveJoker.title = t('titleRemoveJoker');
+        btnRemoveJoker.setAttribute('aria-label', t('titleRemoveJoker'));
         zoomResetBtn.title = t('titleZoomReset');
         document.getElementById('btn-back-menu').title = t('titleMenu');
         document.getElementById('btn-back-menu').setAttribute('aria-label', t('titleMenu'));
@@ -1692,6 +2132,8 @@
         document.getElementById('btn-game-settings').setAttribute('aria-label', t('titleSettings'));
 
         updateMenuLevelLabel();
+        updateScoreUI();
+        updateProfileUI();
         updateHeaderUI();
         updateZoomUI();
 
@@ -1718,6 +2160,8 @@
         toggleSoundBtn.setAttribute('aria-checked', String(saveState.sound));
         toggleHapticBtn.classList.toggle('on', saveState.haptic);
         toggleHapticBtn.setAttribute('aria-checked', String(saveState.haptic));
+        toggleGridBtn.classList.toggle('on', showGridLines);
+        toggleGridBtn.setAttribute('aria-checked', String(showGridLines));
         langTrBtn.classList.toggle('active', saveState.lang === 'tr');
         langEnBtn.classList.toggle('active', saveState.lang === 'en');
     }
@@ -1727,6 +2171,84 @@
         hintCountBadge.classList.toggle('empty', globalHints <= 0);
         btnHint.classList.toggle('depleted', globalHints <= 0);
     }
+
+    function updateRemoveJokerUI() {
+        removeJokerBadge.textContent = `×${removeJokers}`;
+        removeJokerBadge.classList.toggle('empty', removeJokers <= 0);
+        btnRemoveJoker.classList.toggle('depleted', removeJokers <= 0);
+        btnRemoveJoker.classList.toggle('remove-mode-active', removeModeActive);
+    }
+
+    function updateHintBadgeUI() {
+        hintCountBadge.textContent = `×${globalHints}`;
+        hintCountBadge.classList.toggle('empty', globalHints <= 0);
+        btnHint.classList.toggle('depleted', globalHints <= 0);
+    }
+
+    function updateScoreUI() {
+        menuScorePill.textContent = `🏆 ${totalScore}`;
+        gameScoreBadge.textContent = `🏆 ${totalScore}`;
+    }
+
+    function updateProfileUI() {
+        const label = (saveState.username || '').trim() || t('defaultPlayerName');
+        btnProfile.textContent = `👤 ${label}`;
+    }
+
+    function renderLeaderboard() {
+        const list = syncPlayerInLeaderboard();
+        list.sort((a, b) => {
+            if (b.score !== a.score) return b.score - a.score;
+            return b.level - a.level;
+        });
+
+        lbListEl.innerHTML = '';
+        list.forEach((entry, idx) => {
+            const rank = idx + 1;
+            const medal = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : `#${rank}`));
+            const row = document.createElement('div');
+            row.className = 'lb-row' + (entry.isRival ? '' : ' lb-me');
+
+            const rankEl = document.createElement('div');
+            rankEl.className = 'lb-rank';
+            rankEl.textContent = medal;
+
+            const infoEl = document.createElement('div');
+            infoEl.className = 'lb-info';
+
+            const nameEl = document.createElement('div');
+            nameEl.className = 'lb-name';
+            nameEl.textContent = entry.username;
+
+            const lvlEl = document.createElement('div');
+            lvlEl.className = 'lb-lvl';
+            lvlEl.textContent = t('lbLevelShort', entry.level);
+
+            infoEl.appendChild(nameEl);
+            infoEl.appendChild(lvlEl);
+
+            const scoreEl = document.createElement('div');
+            scoreEl.className = 'lb-score';
+            scoreEl.textContent = t('lbPointsShort', entry.score);
+
+            row.appendChild(rankEl);
+            row.appendChild(infoEl);
+            row.appendChild(scoreEl);
+            lbListEl.appendChild(row);
+        });
+    }
+
+    function openUsernameModal() {
+        usernameInput.value = saveState.username || '';
+        usernameModal.classList.add('visible');
+        setTimeout(() => usernameInput.focus(), 120);
+    }
+
+    window.__onIntroClosed = () => {
+        if (!saveState.username) {
+            openUsernameModal();
+        }
+    };
 
     function updateMenuLevelLabel() {
         const hc = isHardcoreLevel(currentLevel);
@@ -1757,62 +2279,70 @@
         }, 2600);
     }
 
+    /**
+     * Hızlı çözülebilirlik kontrolü (Int16Array & Uint8Array):
+     * 30. seviye ve üzeri hardcore labirentlerde donmayı önlemek için O(N) ızgara kullanır.
+     */
     function isLevelCompletelySolvable(trainList, size) {
         if (!trainList || trainList.length === 0) return false;
 
-        const seenCells = new Set();
-        for (const tr of trainList) {
-            if (!tr.cells || tr.cells.length < 2) return false;
-            for (const [gx, gy] of tr.cells) {
-                if (gx < 0 || gx >= size || gy < 0 || gy >= size) return false;
-                const key = `${gx},${gy}`;
-                if (seenCells.has(key)) return false;
-                seenCells.add(key);
-            }
-        }
+        const grid = new Int16Array(size * size).fill(-1);
+        const active = new Uint8Array(trainList.length).fill(1);
+        const heads = new Array(trainList.length);
 
-        const remaining = trainList.map((tr, idx) => {
+        for (let i = 0; i < trainList.length; i++) {
+            const tr = trainList[i];
+            if (!tr.cells || tr.cells.length < 2) return false;
+            for (let k = 0; k < tr.cells.length; k++) {
+                const gx = tr.cells[k][0];
+                const gy = tr.cells[k][1];
+                if (gx < 0 || gx >= size || gy < 0 || gy >= size) return false;
+                const idx = gy * size + gx;
+                if (grid[idx] !== -1) return false;
+                grid[idx] = i;
+            }
             const len = tr.cells.length;
             const head = tr.cells[len - 1];
             const prev = tr.cells[len - 2];
-            return {
-                idx,
-                cells: tr.cells,
-                head,
+            heads[i] = {
+                x: head[0],
+                y: head[1],
                 dx: tr.dir ? tr.dir.x : (head[0] - prev[0]),
                 dy: tr.dir ? tr.dir.y : (head[1] - prev[1])
             };
-        });
+        }
 
-        while (remaining.length > 0) {
-            let freedIndex = -1;
-            for (let i = 0; i < remaining.length; i++) {
-                const candidate = remaining[i];
-                let cx = candidate.head[0] + candidate.dx;
-                let cy = candidate.head[1] + candidate.dy;
+        let remainingCount = trainList.length;
+        while (remainingCount > 0) {
+            let freedAny = false;
+            for (let i = 0; i < trainList.length; i++) {
+                if (!active[i]) continue;
+                const h = heads[i];
+                let cx = h.x + h.dx;
+                let cy = h.y + h.dy;
                 let blocked = false;
 
                 while (cx >= 0 && cx < size && cy >= 0 && cy < size) {
-                    for (let j = 0; j < remaining.length; j++) {
-                        if (i === j) continue;
-                        if (remaining[j].cells.some(c => c[0] === cx && c[1] === cy)) {
-                            blocked = true;
-                            break;
-                        }
+                    const occ = grid[cy * size + cx];
+                    if (occ !== -1 && occ !== i) {
+                        blocked = true;
+                        break;
                     }
-                    if (blocked) break;
-                    cx += candidate.dx;
-                    cy += candidate.dy;
+                    cx += h.dx;
+                    cy += h.dy;
                 }
 
                 if (!blocked) {
-                    freedIndex = i;
-                    break;
+                    active[i] = 0;
+                    const cells = trainList[i].cells;
+                    for (let k = 0; k < cells.length; k++) {
+                        grid[cells[k][1] * size + cells[k][0]] = -1;
+                    }
+                    remainingCount--;
+                    freedAny = true;
                 }
             }
-
-            if (freedIndex === -1) return false;
-            remaining.splice(freedIndex, 1);
+            if (!freedAny) return false;
         }
 
         return true;
@@ -1863,7 +2393,9 @@
         }
 
         let attempts = 0;
-        const maxAttempts = hardcore ? Math.max(4800, targetTrains * 70) : Math.max(1600, targetTrains * 120);
+        const maxAttempts = hardcore
+            ? Math.min(2600, Math.max(1200, targetTrains * 28))
+            : Math.min(1400, Math.max(600, targetTrains * 45));
 
         while (builtTrains.length < targetTrains && attempts < maxAttempts) {
             attempts++;
@@ -2187,6 +2719,7 @@
         hearts = 3;
         particles = [];
         hintedTrainId = null;
+        removeModeActive = false;
         isRoundOver = false;
         safeguardCheckPending = true;
         modalOverlay.classList.remove('visible');
@@ -2209,6 +2742,7 @@
                 distanceMoved: 0,
                 speed: 0,
                 bounceTimer: 0,
+                liftProgress: 0,
                 smokeCounter: 0,
                 railPath: null
             };
@@ -2217,6 +2751,7 @@
         resizeCanvas();
         updateHeaderUI();
         updateHintBadgeUI();
+        updateRemoveJokerUI();
 
         if (spec.hardcore) {
             showToast(t('toastHardcore', gridSize, trains.length));
@@ -2226,21 +2761,19 @@
     function resizeCanvas() {
         const wrapper = document.getElementById('canvas-wrapper');
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-        const maxW = (wrapper && wrapper.clientWidth > 20) ? wrapper.clientWidth - 20 : Math.min(window.innerWidth - 20, 456);
-        const maxH = (wrapper && wrapper.clientHeight > 20) ? wrapper.clientHeight - 10 : Math.max(260, window.innerHeight - 200);
+        const w = (wrapper && wrapper.clientWidth > 20) ? wrapper.clientWidth : window.innerWidth;
+        const h = (wrapper && wrapper.clientHeight > 20) ? wrapper.clientHeight : Math.max(260, window.innerHeight - 180);
 
-        const sizePx = Math.max(240, Math.min(maxW, maxH, 456));
-        canvas.width = Math.max(1, Math.floor(sizePx * dpr));
-        canvas.height = Math.max(1, Math.floor(sizePx * dpr));
-        canvas.style.width = `${sizePx}px`;
-        canvas.style.height = `${sizePx}px`;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        canvas.style.width = `${w}px`;
+        canvas.style.height = `${h}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const pad = sizePx * 0.042;
-        const usable = sizePx - pad * 2;
+        const usable = Math.min(w, h) * 0.94;
         baseCellSize = usable / gridSize;
-        boardOffsetX = pad;
-        boardOffsetY = pad;
+        boardOffsetX = (w - usable) * 0.5;
+        boardOffsetY = (h - usable) * 0.5;
 
         if (trains.length > 0) {
             rebuildAllRailPaths();
@@ -2351,6 +2884,27 @@
         });
     }
 
+    function spawnLiftSparkles(train) {
+        for (const [gx, gy] of train.cells) {
+            const px = boardOffsetX + (gx + 0.5) * baseCellSize;
+            const py = boardOffsetY + (gy + 0.5) * baseCellSize;
+            for (let i = 0; i < 6; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 0.8 + Math.random() * 2.2;
+                particles.push({
+                    kind: 'gold',
+                    x: px + (Math.random() - 0.5) * baseCellSize * 0.3,
+                    y: py + (Math.random() - 0.5) * baseCellSize * 0.3,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - 1.1,
+                    alpha: 1,
+                    decay: 0.024 + Math.random() * 0.018,
+                    radius: 1.8 + Math.random() * 2.2
+                });
+            }
+        }
+    }
+
     function onTrainTap(bx, by) {
         if (isRoundOver || activeScreen !== 'game') return;
 
@@ -2363,6 +2917,21 @@
             if (train.state !== 'idle') continue;
             const clicked = train.cells.some(c => c[0] === gx && c[1] === gy);
             if (!clicked) continue;
+
+            if (removeModeActive && removeJokers > 0) {
+                train.state = 'lifting';
+                train.liftProgress = 0;
+                removeJokers = Math.max(0, removeJokers - 1);
+                removeModeActive = false;
+                if (hintedTrainId === train.id) hintedTrainId = null;
+                persistNow();
+                updateRemoveJokerUI();
+                spawnLiftSparkles(train);
+                playLiftSound();
+                triggerHaptic([18, 24, 18]);
+                safeguardCheckPending = true;
+                break;
+            }
 
             if (hintedTrainId === train.id) {
                 hintedTrainId = null;
@@ -2565,12 +3134,53 @@
         if (saveState.haptic) triggerHaptic(22);
     });
 
+    toggleGridBtn.addEventListener('click', () => {
+        showGridLines = !showGridLines;
+        persistNow();
+        syncSettingsUI();
+        triggerHaptic(12);
+    });
+
     btnRestart.addEventListener('click', () => {
         startLevel(currentLevel);
     });
 
+    btnProfile.addEventListener('click', () => {
+        triggerHaptic(12);
+        openUsernameModal();
+    });
+
+    btnSaveUsername.addEventListener('click', () => {
+        const val = usernameInput.value.trim().slice(0, 16);
+        saveState.username = val || t('defaultPlayerName');
+        persistNow();
+        updateProfileUI();
+        usernameModal.classList.remove('visible');
+        triggerHaptic(16);
+    });
+
+    usernameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            btnSaveUsername.click();
+        }
+    });
+
+    btnLeaderboard.addEventListener('click', () => {
+        triggerHaptic(12);
+        renderLeaderboard();
+        leaderboardModal.classList.add('visible');
+    });
+
+    btnCloseLb.addEventListener('click', () => {
+        leaderboardModal.classList.remove('visible');
+    });
+
     btnHint.addEventListener('click', () => {
         if (isRoundOver) return;
+        if (removeModeActive) {
+            removeModeActive = false;
+            updateRemoveJokerUI();
+        }
         if (globalHints <= 0) {
             playTrainHornSound();
             triggerHaptic([25, 25, 25]);
@@ -2593,27 +3203,55 @@
         }
     });
 
-    btnGrid.addEventListener('click', () => {
-        showGridLines = !showGridLines;
-        btnGrid.classList.toggle('active-toggle', showGridLines);
+    btnRemoveJoker.addEventListener('click', () => {
+        if (isRoundOver) return;
+        if (removeJokers <= 0) {
+            playTrainHornSound();
+            triggerHaptic([25, 25, 25]);
+            showToast(t('toastNoRemoveJokers'));
+            return;
+        }
+        removeModeActive = !removeModeActive;
+        updateRemoveJokerUI();
+        triggerHaptic(16);
+        showToast(removeModeActive ? t('toastRemoveModeOn') : t('toastRemoveModeOff'));
     });
 
     modalActionBtn.addEventListener('click', () => {
         if (modalIsWin) {
             currentLevel++;
+            levelRetries = 0;
             persistNow();
             updateMenuLevelLabel();
+        } else {
+            levelRetries++;
+            persistNow();
         }
         startLevel(currentLevel);
     });
 
-    function showModal(isWin, icon, title, desc, btnText) {
+    function showModal(isWin, icon, title, desc, btnText, rewardInfo = null) {
         modalIsWin = isWin;
         modalIcon.textContent = icon;
         modalTitle.textContent = title;
         modalDesc.textContent = desc;
         modalActionBtn.textContent = btnText;
         modalActionBtn.classList.toggle('retry', !isWin);
+
+        if (isWin && rewardInfo) {
+            modalScoreEarnedEl.textContent = t('pointsEarned', rewardInfo.earned);
+            if (rewardInfo.retries > 0 && rewardInfo.penalty > 0) {
+                modalScorePenaltyEl.textContent = t('pointsPenalty', rewardInfo.retries, rewardInfo.penalty);
+                modalScorePenaltyEl.style.display = 'block';
+            } else {
+                modalScorePenaltyEl.style.display = 'none';
+            }
+            modalScoreTotalEl.textContent = t('totalScoreText', totalScore);
+            modalScoreBox.classList.add('visible');
+        } else {
+            modalScoreBox.classList.remove('visible');
+        }
+
         modalOverlay.classList.add('visible');
     }
 
@@ -2641,11 +3279,6 @@
         ctx.translate(cx + panX, cy + panY);
         ctx.scale(zoomScale, zoomScale);
         ctx.translate(-cx, -cy);
-
-        ctx.strokeStyle = 'rgba(130, 105, 70, 0.34)';
-        ctx.lineWidth = 1.5;
-        roundedRectPath(6, 6, w - 12, h - 12, 16);
-        ctx.stroke();
 
         for (let gx = 0; gx < gridSize; gx++) {
             for (let gy = 0; gy < gridSize; gy++) {
@@ -2851,6 +3484,27 @@
             poses.push(sampleBogiePose(train.railPath, s, unitLen));
         }
 
+        let isLifting = train.state === 'lifting';
+        if (isLifting) {
+            const p = Math.min(1, train.liftProgress);
+            const ease = 1 - Math.pow(1 - p, 3);
+            const liftY = -ease * baseCellSize * 2.2;
+            const scale = 1 + Math.sin(p * Math.PI * 0.65) * 0.22;
+            let avgX = 0, avgY = 0;
+            for (const pose of poses) {
+                avgX += pose.x;
+                avgY += pose.y;
+            }
+            avgX /= poses.length;
+            avgY /= poses.length;
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, 1 - p * 1.15);
+            ctx.translate(avgX, avgY + liftY);
+            ctx.scale(scale, scale);
+            ctx.translate(-avgX, -avgY);
+        }
+
         ctx.strokeStyle = '#26201a';
         ctx.lineWidth = Math.max(1.0, baseCellSize * 0.04);
         for (let i = 0; i < poses.length - 1; i++) {
@@ -2874,6 +3528,10 @@
             hinted,
             moving
         );
+
+        if (isLifting) {
+            ctx.restore();
+        }
 
         if (smokePos && moving) {
             train.smokeCounter++;
@@ -2906,6 +3564,12 @@
                 ctx.fillStyle = `rgba(255, 192, 56, ${p.alpha})`;
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.radius * p.alpha, 0, Math.PI * 2);
+                ctx.fill();
+            } else if (p.kind === 'gold') {
+                p.vy -= 0.04;
+                ctx.fillStyle = `rgba(250, 204, 21, ${p.alpha})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
                 ctx.fill();
             }
         }
@@ -2954,6 +3618,14 @@
                         train.distanceMoved = 0;
                         train.state = 'idle';
                     }
+                } else if (train.state === 'lifting') {
+                    train.liftProgress += 0.045;
+                    if (train.liftProgress >= 1) {
+                        train.state = 'gone';
+                        safeguardCheckPending = true;
+                        updateHeaderUI();
+                        continue;
+                    }
                 }
 
                 drawTrain(train);
@@ -2965,6 +3637,14 @@
             if (remaining === 0 && !isRoundOver && trains.length > 0) {
                 isRoundOver = true;
                 const completedHardcore = isHardcoreLevel(currentLevel);
+                const baseReward = completedHardcore ? 15 : 10;
+                const penalty = levelRetries * 2;
+                const earned = Math.max(0, baseReward - penalty);
+                lastLevelReward = earned;
+                totalScore += earned;
+                persistNow();
+                updateScoreUI();
+
                 playVictoryChime();
                 triggerHaptic([25, 40, 25]);
                 setTimeout(() => {
@@ -2973,7 +3653,8 @@
                         completedHardcore ? '🔥🏆🔥' : '🏆',
                         completedHardcore ? t('winHardcoreTitle', currentLevel) : t('winNormalTitle', currentLevel),
                         completedHardcore ? t('winHardcoreDesc') : t('winNormalDesc'),
-                        t('nextLevelBtn')
+                        t('nextLevelBtn'),
+                        { earned, retries: levelRetries, penalty }
                     );
                 }, 320);
             }
@@ -2990,12 +3671,51 @@
     syncSettingsUI();
     applyLanguageUI();
     updateHintBadgeUI();
+    updateRemoveJokerUI();
     resizeHeroCanvas();
     requestAnimationFrame(() => {
         resizeHeroCanvas();
         mainLoop();
     });
 })();
+</script>
+
+<!-- ================= AÇILIŞ İNTROSU BAĞIMSIZ KONTROLÜ ================= -->
+<script>
+    (function () {
+        let introClosed = false;
+
+        window.closeIntroSplash = function closeIntroSplash() {
+            if (introClosed) return;
+            introClosed = true;
+            const splash = document.getElementById('intro-splash');
+            if (splash && !splash.classList.contains('hidden')) {
+                splash.classList.add('hidden');
+                splash.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    if (splash.parentNode) splash.remove();
+                }, 650);
+                if (typeof window.__onIntroClosed === 'function') {
+                    window.__onIntroClosed();
+                }
+            }
+        };
+
+        const splashEl = document.getElementById('intro-splash');
+        if (splashEl) {
+            splashEl.addEventListener('click', window.closeIntroSplash);
+            splashEl.addEventListener('touchend', window.closeIntroSplash, { passive: true });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(window.closeIntroSplash, 4700);
+        });
+
+        // DOMContentLoaded zaten tetiklendiyse yedek zamanlayıcı
+        if (document.readyState === 'interactive' || document.readyState === 'complete') {
+            setTimeout(window.closeIntroSplash, 4700);
+        }
+    })();
 </script>
 </body>
 </html>
