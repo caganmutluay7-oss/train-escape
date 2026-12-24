@@ -43,11 +43,8 @@ jobs:
       - name: Set minSdkVersion to 24 for Google Play
         run: |
           if [ -f "android/variables.gradle" ]; then
-            sed -i "s/minSdkVersion = [0-9]*/minSdkVersion = 24/" android/variables.gradle
+            sed -i "s/minSdkVersion = [0-9]\+/minSdkVersion = 24/" android/variables.gradle
             grep "minSdkVersion" android/variables.gradle
-          fi
-          if [ -f "android/app/build.gradle" ]; then
-            sed -i "s/minSdkVersion [0-9]*/minSdkVersion 24/" android/app/build.gradle
           fi
 
       - name: Copy app icons to Android mipmap resources
