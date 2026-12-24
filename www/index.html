@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Train Escape</title>
     <link rel="manifest" href="manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,7 +51,7 @@
 
         /* ================= ANA MENÜ EKRANI ================= */
         #menu-screen {
-            padding: 16px 18px 28px;
+            padding: calc(16px + env(safe-area-inset-top, 36px)) 18px calc(28px + env(safe-area-inset-bottom, 16px));
             z-index: 10;
         }
 
@@ -432,7 +432,7 @@
         .header {
             width: 100%;
             max-width: 480px;
-            padding: 10px 14px 4px;
+            padding: calc(10px + env(safe-area-inset-top, 36px)) 14px 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -659,7 +659,7 @@
         .footer {
             width: 100%;
             max-width: 480px;
-            padding: 6px 20px 18px;
+            padding: 6px 20px calc(18px + env(safe-area-inset-bottom, 16px));
             display: flex;
             align-items: center;
             justify-content: center;
