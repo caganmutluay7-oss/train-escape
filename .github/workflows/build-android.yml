@@ -40,6 +40,16 @@ jobs:
           sed -i "s/versionName \"[^\"]*\"/versionName \"1.0.$BUILD_NUM\"/" "$GRADLE_FILE"
           echo "Otomatik Sürüm Ayarlandı: versionCode=$BUILD_NUM, versionName=1.0.$BUILD_NUM"
 
+      - name: Set minSdkVersion to 24 for Google Play
+        run: |
+          if [ -f "android/variables.gradle" ]; then
+            sed -i "s/minSdkVersion = [0-9]*/minSdkVersion = 24/" android/variables.gradle
+            grep "minSdkVersion" android/variables.gradle
+          fi
+          if [ -f "android/app/build.gradle" ]; then
+            sed -i "s/minSdkVersion [0-9]*/minSdkVersion 24/" android/app/build.gradle
+          fi
+
       - name: Copy app icons to Android mipmap resources
         run: |
           for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
